@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>航海技术导论 · 刷题</title>
+<meta name="theme-color" content="#0A2540">
+<meta name="description" content="航海技术导论（2026级）380题移动刷题助手，支持顺序练习、随机练习、模拟考试、错题本与收藏。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --navy:#0A2540;
+  --navy-2:#123B5B;
+  --navy-3:#0E2F4B;
+  --ink:#142A40;
+  --muted:#73859A;
+  --line:#E4ECF3;
+  --line-2:#EDF3F8;
+  --bg:#F4F7FA;
+  --card:#FFFFFF;
+  --teal:#149E92;
+  --teal-deep:#0F8178;
+  --coral:#F06A4F;
+  --gold:#F4B83E;
+  --blue:#2D6DA3;
+  --indigo:#5C6AC4;
+  --violet:#7E5CB5;
+  --green:#138A60;
+  --red:#D94A4A;
+  --shadow:0 12px 32px rgba(16,48,76,.08);
+  --shadow-2:0 18px 50px rgba(8,32,54,.16);
+  --radius:22px;
+  --radius-sm:15px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#E8F0F6}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--font);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(47,125,170,.14), transparent 30rem),
+    linear-gradient(180deg,#E9F1F7 0%,#E3EDF5 100%);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+svg.icon{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.icon.filled{fill:currentColor}
+#app{
+  width:100%;
+  max-width:560px;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0 auto;
+  position:relative;
+  background:var(--bg);
+  box-shadow:0 0 60px rgba(8,32,54,.14);
+  overflow:hidden;
+}
+#main{padding-bottom:calc(92px + var(--safe-bottom))}
+.view{display:none;min-height:100vh;animation:viewIn .28s ease both}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Icons / common */
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--line);color:var(--navy);
+  box-shadow:0 4px 14px rgba(16,48,76,.05);transition:transform .16s ease,background .16s ease;
+}
+.icon-btn:active{transform:scale(.94);background:#F6FAFD}
+.icon-btn.dark{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.text-btn{font-size:13px;font-weight:700;color:var(--navy);padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.link-btn{display:inline-flex;align-items:center;gap:2px;color:var(--teal-deep);font-size:13px;font-weight:700;padding:6px 0 6px 8px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.page-head{padding:calc(22px + var(--safe-top)) 20px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.page-head h1{font-size:27px;letter-spacing:-.04em;font-weight:900;line-height:1.1;margin-top:4px}
+.page-head .sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#EAF5F4;color:var(--teal-deep);font-size:11px;font-weight:800}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#EDF5FB;color:#326C96;font-size:11px;font-weight:800;letter-spacing:.02em}
+.badge.judge{background:#EAF5EF;color:#147A59}
+.progress-track{height:7px;border-radius:999px;background:#E7EFF6;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#22B5A8,#1D7DA5);transition:width .4s ease}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 18px;border-radius:16px;font-size:15px;font-weight:800;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#113F62,#0A2540);color:#fff;box-shadow:0 10px 22px rgba(10,37,64,.18)}
+.btn-secondary{background:#EAF4F5;color:#0C5F5B;border:1px solid #D7ECEC}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-danger{background:#D94A4A;color:#fff;box-shadow:0 10px 20px rgba(217,74,74,.18)}
+.btn-block{width:100%}
+.btn-small{min-height:40px;padding:9px 14px;border-radius:13px;font-size:13px}
+.mini-btn{flex:none;padding:8px 11px;border-radius:11px;background:#F0F6FA;border:1px solid #E0EBF2;color:#416A86;font-size:11px;font-weight:800}
+.mini-btn:active{background:#E5F0F7}
+.h1{font-size:30px;font-weight:900;letter-spacing:-.05em}
+.muted{color:var(--muted)}
+
+/* Tab bar */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(100%,560px);z-index:30;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:8px 8px calc(8px + var(--safe-bottom));
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid rgba(222,233,242,.95);
+}
+.tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:55px;border-radius:16px;color:#8A9AAA;font-size:10px;font-weight:700;transition:color .18s ease,background .18s ease}
+.tab-btn .icon{width:22px;height:22px;stroke-width:1.75}
+.tab-btn.active{color:var(--navy);background:#F0F6FA}
+.tab-btn.active .icon{stroke-width:2.1}
+
+/* Home */
+.home-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + var(--safe-top)) 20px 10px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#123E62,#081E35);box-shadow:0 8px 18px rgba(10,37,64,.18)}
+.brand-kicker{font-size:10px;letter-spacing:.16em;color:#7F93A6;font-weight:800;line-height:1.2}
+.brand-title{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.hero{
+  position:relative;margin:8px 14px 0;padding:22px 20px 20px;border-radius:26px;overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 0%,rgba(36,147,169,.38),transparent 40%),
+    radial-gradient(circle at 0% 100%,rgba(244,184,62,.17),transparent 45%),
+    linear-gradient(140deg,#0D3151 0%,#082039 55%,#071B30 100%);
+  color:#fff;box-shadow:0 20px 40px rgba(7,29,50,.22);
+}
+.hero::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-85px;top:-85px}
+.hero-wave{position:absolute;left:0;right:0;bottom:-2px;height:80px;width:100%;opacity:.55;pointer-events:none}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative;z-index:1}
+.hero-kicker{font-size:10px;letter-spacing:.14em;color:rgba(225,244,255,.65);font-weight:800;display:flex;align-items:center;gap:7px}
+.hero-kicker i{width:5px;height:5px;border-radius:50%;background:#4FE0CF;box-shadow:0 0 0 4px rgba(79,224,207,.12)}
+.hero-title{font-size:27px;line-height:1.18;letter-spacing:-.045em;font-weight:900;margin-top:10px}
+.hero-title em{font-style:normal;color:#F6C45B}
+.hero-sub{font-size:12px;color:rgba(224,240,250,.7);margin-top:7px;line-height:1.5}
+.ring{
+  --p:0;
+  width:82px;height:82px;border-radius:50%;position:relative;flex:none;
+  background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.13) 0);
+  display:grid;place-items:center;
+}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0B2A45}
+.ring-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring-inner b{font-size:19px;letter-spacing:-.04em;line-height:1}
+.ring-inner span{font-size:8px;color:rgba(230,245,255,.58);font-weight:700}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;position:relative;z-index:1}
+.hero-stat b{display:block;font-size:20px;letter-spacing:-.04em;line-height:1.1}
+.hero-stat span{display:block;font-size:10px;color:rgba(224,240,250,.6);margin-top:4px;font-weight:600}
+.hero-stat + .hero-stat{border-left:1px solid rgba(255,255,255,.11);padding-left:12px}
+.hero-goal{margin-top:16px;position:relative;z-index:1}
+.hero-goal-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:rgba(226,243,253,.68);font-weight:700;margin-bottom:7px}
+.hero-goal .progress-track{background:rgba(255,255,255,.13);height:6px}
+.hero-goal .progress-track i{background:linear-gradient(90deg,#4EDCC9,#F4B83E)}
+.hero-cta{
+  margin-top:19px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 15px 14px 17px;border-radius:17px;background:#fff;color:#0A2540;
+  box-shadow:0 12px 28px rgba(0,0,0,.14);position:relative;z-index:1;
+  transition:transform .16s ease;
+}
+.hero-cta:active{transform:scale(.985)}
+.hero-cta-copy{display:flex;flex-direction:column;gap:3px;text-align:left}
+.hero-cta-copy small{font-size:10px;color:#8193A6;font-weight:700}
+.hero-cta-copy b{font-size:15px;letter-spacing:-.02em}
+.hero-cta-arrow{width:37px;height:37px;border-radius:12px;background:#0A2540;color:#fff;display:grid;place-items:center;flex:none}
+.hero-cta-arrow .icon{width:18px;height:18px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 10px}
+.section-head h2{font-size:17px;font-weight:900;letter-spacing:-.03em}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.quick-card{
+  min-height:126px;text-align:left;padding:15px 14px 13px;border-radius:20px;background:#fff;
+  border:1px solid rgba(222,233,242,.8);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.quick-card:active{transform:scale(.985);box-shadow:0 6px 18px rgba(16,48,76,.08)}
+.quick-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center}
+.quick-icon .icon{width:20px;height:20px;stroke-width:1.8}
+.quick-title{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em}
+.quick-sub{display:block;font-size:10px;line-height:1.45;color:var(--muted);margin-top:4px}
+.tint-blue{background:#EAF3FB;color:#2B6C9F}
+.tint-teal{background:#E8F6F4;color:#11847C}
+.tint-green{background:#EAF6EE;color:#1B855C}
+.tint-amber{background:#FFF4DF;color:#B77912}
+.tint-coral{background:#FDEEE9;color:#C75B43}
+.tint-indigo{background:#EDF0FC;color:#5063B8}
+.tint-violet{background:#F2ECFA;color:#6F50A6}
+.tint-cyan{background:#E9F6F8;color:#237D8C}
+.type-cards{display:grid;gap:9px;padding:0 14px}
+.type-card{
+  width:100%;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;text-align:left;
+  background:#fff;border:1px solid rgba(222,233,242,.8);border-radius:18px;padding:13px 14px;box-shadow:0 6px 18px rgba(16,48,76,.045);
+}
+.type-card:active{background:#F8FBFD}
+.type-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.type-info{min-width:0;display:flex;flex-direction:column;gap:5px}
+.type-title{font-size:14px;font-weight:900}
+.type-count{font-size:10px;color:var(--muted);font-weight:700}
+.type-progress{width:62px}
+.type-progress .progress-track{height:5px}
+.type-progress span{display:block;text-align:right;font-size:10px;color:#7F92A6;font-weight:800;margin-top:5px}
+.home-note{padding:18px 20px 8px;font-size:10px;line-height:1.7;color:#94A4B4;text-align:center}
+
+/* Library */
+.bank-hero{
+  margin:0 14px;padding:18px 18px;border-radius:24px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 90% 15%,rgba(38,160,180,.36),transparent 38%),linear-gradient(140deg,#113F62,#082139);
+  box-shadow:0 18px 36px rgba(7,29,50,.19);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.bank-hero::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.09);left:-75px;bottom:-100px}
+.bank-hero .eyebrow{color:rgba(222,242,255,.58)}
+.bank-hero h1{font-size:30px;letter-spacing:-.05em;margin-top:4px;font-weight:900}
+.bank-hero p{font-size:11px;color:rgba(222,242,255,.64);margin-top:7px;line-height:1.55}
+.bank-hero .ring{width:78px;height:78px}
+.bank-hero .ring::before{background:#0C2A45}
+.library-block{padding:0 14px}
+.section-row,.topic-row{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(222,233,242,.8);
+  border-radius:18px;margin-bottom:9px;box-shadow:0 6px 18px rgba(16,48,76,.04);overflow:hidden;
+}
+.section-main,.topic-main{
+  flex:1;min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;
+  text-align:left;padding:12px 0 12px 13px;
+}
+.section-main:active,.topic-main:active{background:#F8FBFD}
+.topic-icon,.section-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.topic-copy,.section-copy{min-width:0}
+.topic-name,.section-name{font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+.topic-meta,.section-meta{font-size:10px;color:var(--muted);font-weight:650;margin-top:4px;display:flex;align-items:center;gap:6px}
+.topic-progress{grid-column:2;display:flex;align-items:center;gap:8px;margin-top:7px}
+.topic-progress .progress-track{flex:1;height:5px}
+.topic-progress span{font-size:9px;color:#8A9DAE;font-weight:800;min-width:28px;text-align:right}
+.topic-row .mini-btn,.section-row .mini-btn{margin-right:10px}
+.library-section-title{padding:20px 20px 9px;display:flex;align-items:center;justify-content:space-between}
+.library-section-title h2{font-size:16px;font-weight:900;letter-spacing:-.02em}
+.library-section-title span{font-size:11px;color:#8A9DAE;font-weight:700}
+.tip-card{margin:16px 14px 0;padding:15px 16px;border-radius:18px;background:#F0F7FA;border:1px solid #E1EEF5;display:flex;gap:11px}
+.tip-icon{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#2B7097;flex:none}
+.tip-card b{display:block;font-size:12px;margin-bottom:4px}
+.tip-card p{font-size:10px;color:#7790A4;line-height:1.7}
+
+/* Collections */
+.collection-hero{margin:0 14px 12px;padding:16px 17px;border-radius:21px;background:#fff;border:1px solid rgba(222,233,242,.85);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.collection-count{display:flex;align-items:baseline;gap:5px}
+.collection-count b{font-size:32px;letter-spacing:-.06em;line-height:1}
+.collection-count span{font-size:11px;color:var(--muted);font-weight:700}
+.collection-copy p{font-size:11px;color:var(--muted);line-height:1.55;margin-top:7px;max-width:220px}
+.collection-actions{display:flex;flex-direction:column;gap:7px;min-width:92px}
+.review-list{padding:0 14px;display:grid;gap:9px}
+.review-card{background:#fff;border:1px solid rgba(222,233,242,.85);border-radius:18px;box-shadow:0 6px 18px rgba(16,48,76,.04);display:flex;align-items:stretch;overflow:hidden}
+.review-main{flex:1;min-width:0;text-align:left;padding:13px 13px 13px 14px}
+.review-main:active{background:#F8FBFD}
+.review-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:9px;font-weight:800;color:#7C90A3;margin-bottom:8px}
+.review-meta .dot{width:3px;height:3px;border-radius:50%;background:#B7C5D1}
+.review-q{font-size:13px;line-height:1.65;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.review-ans{font-size:10px;color:#7F91A3;margin-top:8px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.answer-chip{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:900}
+.answer-chip.ok{background:#E7F6EF;color:#118057}
+.answer-chip.bad{background:#FDECEB;color:#C34B4B}
+.remove-btn{width:52px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#A1B0BE;font-size:9px;font-weight:700;border-left:1px solid var(--line-2)}
+.remove-btn .icon{width:16px;height:16px}
+.remove-btn:active{background:#F9FBFD;color:#6C8194}
+.empty-state{padding:32px 24px 26px;text-align:center}
+.empty-orb{width:76px;height:76px;border-radius:26px;margin:0 auto 16px;display:grid;place-items:center;background:#EDF6FA;color:#3D7B9F;transform:rotate(-4deg)}
+.empty-orb .icon{width:34px;height:34px}
+.empty-state h3{font-size:16px;font-weight:900}
+.empty-state p{font-size:12px;color:var(--muted);line-height:1.7;margin:8px auto 18px;max-width:250px}
+.disabled-note{opacity:.55}
+
+/* Me */
+.profile-card{
+  margin:0 14px 11px;padding:19px 18px;border-radius:24px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 82% 10%,rgba(41,164,184,.34),transparent 38%),linear-gradient(140deg,#123E62,#082139);
+  box-shadow:0 18px 36px rgba(7,29,50,.18);
+}
+.profile-card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(255,255,255,.11);right:-80px;bottom:-90px}
+.profile-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.avatar{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);flex:none}
+.profile-name{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.profile-desc{font-size:10px;color:rgba(222,242,255,.64);margin-top:5px}
+.profile-mini{font-size:10px;color:rgba(222,242,255,.72);margin-top:15px;display:flex;gap:14px;position:relative;z-index:1}
+.profile-mini b{color:#F6C45B}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 14px}
+.stat-card{background:#fff;border:1px solid rgba(222,233,242,.85);border-radius:18px;padding:14px 14px 13px;box-shadow:0 6px 18px rgba(16,48,76,.04)}
+.stat-card .stat-label{font-size:10px;color:var(--muted);font-weight:700}
+.stat-card .stat-value{font-size:25px;font-weight:900;letter-spacing:-.05em;margin-top:5px;line-height:1}
+.stat-card .stat-value small{font-size:11px;color:#8B9BAD;font-weight:700;letter-spacing:0}
+.stat-card .stat-extra{font-size:9px;color:#97A6B4;margin-top:6px}
+.me-section{padding:20px 14px 0}
+.me-section-title{font-size:15px;font-weight:900;padding:0 6px 9px;display:flex;align-items:center;justify-content:space-between}
+.me-section-title span{font-size:10px;color:#8B9DAF;font-weight:700}
+.panel{background:#fff;border:1px solid rgba(222,233,242,.85);border-radius:20px;box-shadow:0 6px 18px rgba(16,48,76,.04);overflow:hidden}
+.goal-panel{padding:15px 16px}
+.goal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.goal-top b{display:block;font-size:13px}
+.goal-top span{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.goal-pills{display:flex;gap:5px;flex:none}
+.goal-pill{padding:6px 9px;border-radius:9px;font-size:10px;font-weight:800;background:#F2F7FA;color:#7C90A3;border:1px solid transparent}
+.goal-pill.active{background:#E7F5F3;color:#0E7F77;border-color:#C9E9E5}
+.goal-progress{display:flex;align-items:center;gap:9px;margin-top:14px}
+.goal-progress .progress-track{flex:1;height:6px}
+.goal-progress span{font-size:10px;color:#8B9DAF;font-weight:700;white-space:nowrap}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-2)}
+.setting-row:last-child{border-bottom:0}
+.setting-copy b{display:block;font-size:12px;font-weight:800}
+.setting-copy span{display:block;font-size:9px;color:#91A1B1;line-height:1.5;margin-top:4px}
+.switch{position:relative;display:inline-flex;width:45px;height:27px;flex:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch-track{position:absolute;inset:0;border-radius:999px;background:#DDE7EF;transition:background .2s ease}
+.switch-track::after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;left:3px;top:3px;box-shadow:0 2px 6px rgba(10,37,64,.18);transition:transform .2s ease}
+.switch input:checked + .switch-track{background:#1A9E92}
+.switch input:checked + .switch-track::after{transform:translateX(18px)}
+.history-list{padding:4px 0}
+.history-item{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.history-item:last-child{border-bottom:0}
+.history-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.history-icon .icon{width:17px;height:17px}
+.history-copy{flex:1;min-width:0}
+.history-copy b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-copy span{display:block;font-size:9px;color:#91A1B1;margin-top:3px}
+.history-score{font-size:16px;font-weight:900;letter-spacing:-.04em}
+.history-score small{font-size:9px;color:#8B9DAF;font-weight:700;letter-spacing:0}
+.about-panel{padding:16px}
+.about-panel h3{font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px}
+.about-panel p{font-size:10px;line-height:1.8;color:#7B8E9F;margin-top:9px}
+.about-panel .about-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.about-tags span{font-size:9px;padding:5px 8px;border-radius:8px;background:#F1F6F9;color:#658097;font-weight:700}
+.danger-zone{padding:18px 14px 8px}
+.danger-zone .btn{width:100%}
+.danger-note{font-size:9px;color:#A0AEBA;text-align:center;line-height:1.6;margin-top:9px}
+
+/* Quiz layer */
+.layer{
+  position:fixed;left:50%;transform:translateX(-50%);top:0;bottom:0;width:min(100%,560px);z-index:50;
+  background:var(--bg);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+}
+.layer.result-layer{z-index:70}
+.quiz-top{
+  flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-top)) 14px 8px;
+  background:rgba(244,247,250,.94);backdrop-filter:blur(16px);z-index:2;
+}
+.quiz-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center}
+.quiz-title b{font-size:14px;font-weight:900;letter-spacing:-.01em}
+.quiz-title span{font-size:9px;color:#8A9CAE;font-weight:700}
+.quiz-progress{flex:none;padding:0 18px 10px;background:rgba(244,247,250,.9)}
+.quiz-progress-line{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.quiz-progress-text{font-size:10px;font-weight:800;color:#71869A;white-space:nowrap}
+.quiz-progress-line .progress-track{flex:1;height:5px}
+.exam-timer{font-size:10px;font-weight:900;color:#B46A14;background:#FFF0D8;border:1px solid #F8E1BA;border-radius:999px;padding:5px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exam-timer.urgent{color:#C44545;background:#FDECEB;border-color:#F5D2D2}
+.quiz-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 14px 22px}
+.question-card{
+  background:#fff;border:1px solid rgba(222,233,242,.85);border-radius:24px;padding:19px 17px 18px;
+  box-shadow:0 10px 30px rgba(16,48,76,.055);
+}
+.q-meta{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}
+.q-number{font-size:10px;color:#8B9DAF;font-weight:700}
+.q-topic{font-size:9px;color:#8B9DAF;font-weight:700;margin-left:auto}
+.q-text{font-size:18px;line-height:1.72;letter-spacing:-.01em;font-weight:800;color:#12293F;word-break:break-word}
+.options{display:grid;gap:9px;margin-top:18px}
+.option{
+  width:100%;display:flex;align-items:flex-start;gap:11px;text-align:left;
+  padding:12px 12px 12px 11px;border-radius:15px;border:1.5px solid #E3ECF3;background:#FBFDFE;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease;
+}
+.option:active{transform:scale(.995)}
+.option-letter{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:#ECF3F8;color:#5B7B94;font-size:12px;font-weight:900;
+  transition:background .16s ease,color .16s ease;
+}
+.option-text{font-size:14px;line-height:1.55;font-weight:650;color:#243D54;padding-top:4px}
+.option-mark{margin-left:auto;padding-top:4px;color:#1A9B6F;flex:none}
+.option-mark .icon{width:17px;height:17px}
+.option.selected{border-color:#196B95;background:#EEF7FC}
+.option.selected .option-letter{background:#1E6F9A;color:#fff}
+.option.correct{border-color:#1D9A6F;background:#EDF9F3}
+.option.correct .option-letter{background:#1D9A6F;color:#fff}
+.option.wrong{border-color:#DC5757;background:#FFF1F0}
+.option.wrong .option-letter{background:#DC5757;color:#fff}
+.option.dim{border-color:#E8EFF5;background:#FBFDFE;color:#8EA0B1}
+.option.dim .option-letter{background:#F0F5F8;color:#A6B4C0}
+.option.dim .option-text{color:#8C9EAE}
+.option:disabled{opacity:1}
+.feedback{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:13px 14px;border-radius:15px;animation:popIn .22s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback.ok{background:#EBF8F2;border:1px solid #D5EFE4}
+.feedback.bad{background:#FFF1F0;border:1px solid #F7DBDA}
+.feedback-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;flex:none;background:#fff}
+.feedback.ok .feedback-icon{color:#138A60}
+.feedback.bad .feedback-icon{color:#D94A4A}
+.feedback-copy{min-width:0}
+.feedback-copy b{display:block;font-size:12px;font-weight:900}
+.feedback-copy span{display:block;font-size:10px;line-height:1.55;margin-top:4px;color:#6C8194}
+.feedback-copy span b{display:inline;font-size:inherit;color:inherit}
+.quiz-footer{flex:none;display:flex;align-items:center;gap:9px;padding:12px 14px calc(12px + var(--safe-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(222,233,242,.95);backdrop-filter:blur(16px)}
+.nav-btn{display:flex;align-items:center;justify-content:center;gap:4px;height:46px;min-width:78px;padding:0 12px;border-radius:14px;background:#F2F7FA;color:#527087;font-size:12px;font-weight:800}
+.nav-btn:disabled{opacity:.4}
+.quiz-primary{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#113F62,#0A2540);box-shadow:0 8px 18px rgba(10,37,64,.18)}
+.quiz-primary:disabled{background:#D5E0E9;color:#94A5B5;box-shadow:none}
+.quiz-primary .icon{width:17px;height:17px}
+.answer-dot{width:5px;height:5px;border-radius:50%;background:#F5B942;flex:none}
+
+/* result */
+.result-layer{overflow-y:auto;display:block;padding:0}
+.result-shell{
+  min-height:100%;padding:calc(26px + var(--safe-top)) 18px calc(26px + var(--safe-bottom));
+  background:
+    radial-gradient(circle at 50% 0%,rgba(38,143,170,.2),transparent 28rem),
+    linear-gradient(180deg,#0B2A45 0%,#0A2540 30%,var(--bg) 30%,var(--bg) 100%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.result-top{color:#fff;text-align:center;padding-top:3px}
+.result-top .eyebrow{color:rgba(223,243,255,.62)}
+.result-top h1{font-size:23px;letter-spacing:-.04em;margin-top:7px;font-weight:900}
+.result-top p{font-size:11px;color:rgba(223,243,255,.62);margin-top:7px}
+.result-ring{
+  --p:0;width:146px;height:146px;border-radius:50%;position:relative;margin-top:20px;flex:none;
+  background:conic-gradient(#F4B83E calc(var(--p)*1%),rgba(255,255,255,.14) 0);
+  display:grid;place-items:center;box-shadow:0 18px 38px rgba(0,0,0,.18);
+}
+.result-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#0D2E49}
+.result-ring-inner{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:2px;color:#fff}
+.result-ring-inner b{font-size:43px;line-height:1;letter-spacing:-.07em}
+.result-ring-inner span{font-size:13px;font-weight:800;color:rgba(255,255,255,.65)}
+.result-status{margin-top:13px;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(255,255,255,.11);color:#F5D487;border:1px solid rgba(245,212,135,.23)}
+.result-status.fail{color:#FFB8AE;background:rgba(255,110,95,.12);border-color:rgba(255,180,170,.2)}
+.result-body{width:100%;max-width:420px;margin-top:14px;position:relative;z-index:2}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid rgba(222,233,242,.9);border-radius:20px;padding:15px 10px;box-shadow:0 12px 30px rgba(8,32,54,.1)}
+.result-stat{text-align:center}
+.result-stat + .result-stat{border-left:1px solid var(--line-2)}
+.result-stat b{display:block;font-size:19px;letter-spacing:-.03em}
+.result-stat span{display:block;font-size:9px;color:#8A9DAE;margin-top:4px;font-weight:700}
+.result-note{margin:13px 3px 0;padding:12px 13px;border-radius:14px;background:#F0F8F6;border:1px solid #DDF0EB;font-size:10px;color:#487A70;line-height:1.65}
+.result-note.auto{background:#FFF5E3;border-color:#F7E4BE;color:#8B6425}
+.result-actions{display:grid;gap:9px;margin-top:18px}
+.result-actions .btn{width:100%}
+.result-foot{font-size:9px;color:#96A6B4;text-align:center;margin-top:16px;line-height:1.7}
+
+/* overlay / sheet / dialog */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(4,20,35,.52);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{
+  width:min(100%,560px);max-height:86vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;
+  padding:9px 18px calc(18px + var(--safe-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.2);
+  animation:sheetUp .26s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.65}to{transform:none;opacity:1}}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:#D8E3EC;margin:0 auto 13px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+.sheet-head h2{font-size:20px;font-weight:900;letter-spacing:-.03em}
+.sheet-sub{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.exam-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.exam-choice{padding:13px 8px;border:1.5px solid #E1EBF2;border-radius:16px;background:#FBFDFE;text-align:center}
+.exam-choice.active{border-color:#186D97;background:#EFF8FC}
+.exam-choice b{display:block;font-size:19px;letter-spacing:-.04em}
+.exam-choice span{display:block;font-size:9px;color:#8194A6;margin-top:4px;font-weight:700}
+.exam-choice.active span{color:#2A7399}
+.sheet-note{font-size:10px;color:#8A9DAE;line-height:1.7;background:#F4F8FB;border:1px solid #E8F0F6;border-radius:14px;padding:11px 12px;margin:4px 0 16px}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px;margin:14px 0 16px}
+.answer-cell{height:41px;border-radius:11px;background:#F0F5F9;color:#6C8296;font-size:12px;font-weight:800;border:1.5px solid transparent}
+.answer-cell.answered{background:#DFF3F0;color:#0D8075}
+.answer-cell.current{border-color:#F0B53B;box-shadow:0 0 0 2px rgba(240,181,59,.16)}
+.answer-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:#8799AA;font-weight:700}
+.answer-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.answer-legend .answered{background:#CDECE7}
+.answer-legend .unanswered{background:#E3EBF2}
+.sheet-actions{display:grid;gap:8px;margin-top:4px}
+.dialog-overlay{align-items:center;padding:20px;z-index:100}
+.dialog{width:min(100%,340px);background:#fff;border-radius:24px;padding:22px 20px 18px;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.22);animation:popIn .22s ease both}
+.dialog-icon{width:54px;height:54px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:#EDF6FA;color:#2D7A9F}
+.dialog-icon.danger{background:#FDECEB;color:#D35656}
+.dialog h2{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.dialog p{font-size:11px;color:#788B9D;line-height:1.7;margin-top:8px}
+.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.dialog-actions .btn{min-height:43px;padding:10px 12px;font-size:13px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(90px + var(--safe-bottom));transform:translate(-50%,10px);z-index:120;
+  max-width:calc(100% - 40px);padding:11px 15px;border-radius:14px;background:rgba(9,32,54,.94);color:#fff;
+  font-size:12px;font-weight:700;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.24);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:600px){
+  #app{min-height:100vh}
+  .hero{margin-top:14px}
+  .layer{border-left:1px solid rgba(222,233,242,.7);border-right:1px solid rgba(222,233,242,.7)}
+}
+@media (max-width:360px){
+  .hero-title{font-size:24px}
+  .q-text{font-size:16.5px}
+  .option-text{font-size:13px}
+  .quick-card{min-height:118px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.2l8.5 7.6"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.4C9.4 4.7 6.5 4 3 4v14c3.5 0 6.4.7 9 2.4 2.6-1.7 5.5-2.4 9-2.4V4c-3.5 0-6.4.7-9 2.4z"/><path d="M12 6.4v14"/></symbol>
+  <symbol id="i-wrong" viewBox="0 0 24 24"><path d="M7 3h8.5L20 7.5V21H7z"/><path d="M15.5 3v4.5H20"/><path d="m10 11 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.7 3.1 1.1-6.4L2.8 9.7l6.4-.9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.5 12z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 7h3.2c4.6 0 6.7 10 11.3 10h2.5"/><path d="m18 14 3 3-3 3"/><path d="M3.5 17h3.2c2.1 0 3.6-1.8 5-3.8"/><path d="M14 10c1.2 0 2.4 0 3.8 0"/><path d="m18 7 3 3h-4"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5"/><circle cx="16.2" cy="16.2" r="2.1"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v5h5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.2 22c4 0 7-2.8 7-6.8 0-3-1.8-5.4-4.5-7.8-.3 2-1.4 3.2-2.7 3.8.1-3.2-1.6-6-4.2-8.3.2 4.8-2.6 7.1-2.6 11.4C5.2 19 8.2 22 12.2 22z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 5h12l-2.6 4L17 13H5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7 7.5 20h9L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v5h-5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.2 2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2.5 8.5c2.1 0 2.1-1.6 4.2-1.6s2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6 2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6"/><path d="M2.5 13c2.1 0 2.1-1.6 4.2-1.6s2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6 2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6"/><path d="M2.5 17.5c2.1 0 2.1-1.6 4.2-1.6s2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6 2.1 1.6 4.2 1.6 2.1-1.6 4.2-1.6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.2.3 3.7 1.8 4.2 4.2"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M7 11h10"/><path d="M4 15c1.2 4.5 4.5 6.7 8 6.7s6.8-2.2 8-6.7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 10.5V17"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</svg>
+
+<div id="app">
+  <main id="main">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <header class="home-head">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="25" height="25" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+              <path d="M24 7.5 28.6 19.4 40.5 24 28.6 28.6 24 40.5 19.4 28.6 7.5 24 19.4 19.4Z" fill="#F4B83E"/>
+              <path d="M24 12.5 26.5 21.5 35.5 24 26.5 26.5 24 35.5 21.5 26.5 12.5 24 21.5 21.5Z" fill="#0A2540"/>
+              <circle cx="24" cy="24" r="2.6" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-kicker">2026级 · STUDY DECK</div>
+            <div class="brand-title">航海技术导论</div>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="go-me" aria-label="学习设置">
+          <svg class="icon"><use href="#i-gear"></use></svg>
+        </button>
+      </header>
+
+      <section class="hero">
+        <svg class="hero-wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 48C65 24 118 70 180 49c64-22 106 21 160 4 25-8 44-18 60-29v56H0Z" fill="rgba(255,255,255,.05)"/>
+          <path d="M0 61c72-20 116 12 179-2 63-15 115 22 221-17v38H0Z" fill="rgba(255,255,255,.05)"/>
+        </svg>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="hero-kicker"><i></i>今日学习</div>
+            <h1 class="hero-title">继续你的<br><em>航海刷题</em></h1>
+            <p class="hero-sub" id="heroSub">380 道题 · 离线可用</p>
+          </div>
+          <div class="ring" id="homeRing">
+            <div class="ring-inner"><b id="homePercent">0%</b><span>完成</span></div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="statToday">0</b><span>今日已练</span></div>
+          <div class="hero-stat"><b id="statStreak">0</b><span>连续天数</span></div>
+          <div class="hero-stat"><b id="statAccuracy">0%</b><span>正确率</span></div>
+        </div>
+        <div class="hero-goal">
+          <div class="hero-goal-top"><span id="goalLabel">今日目标 0 / 30</span><span id="goalPct">0%</span></div>
+          <div class="progress-track"><i id="goalBar"></i></div>
+        </div>
+        <button class="hero-cta" id="homeCta" data-action="continue">
+          <span class="hero-cta-copy">
+            <small id="homeCtaSub">从第一题开始</small>
+            <b id="homeCtaLabel">开始刷题</b>
+          </span>
+          <span class="hero-cta-arrow"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+      </section>
+
+      <div class="section-head">
+        <h2>快捷开始</h2>
+        <button class="link-btn" data-action="nav" data-view="library">全部题库 <svg class="icon" style="width:15px;height:15px"><use href="#i-chevron"></use></svg></button>
+      </div>
+      <div class="quick-grid" id="quickGrid"></div>
+
+      <div class="section-head"><h2>按题型练习</h2></div>
+      <div class="type-cards" id="homeSections"></div>
+      <div class="home-note">题库根据《航海技术导论习题（2026级）》整理 · 共 380 题<br>学习记录仅保存在本机，不上传</div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">Question Bank</div>
+          <h1>题库</h1>
+          <div class="sub">单选题 310 道 · 判断题 70 道</div>
+        </div>
+        <span class="pill">离线可用</span>
+      </header>
+      <div id="libraryHero"></div>
+      <div class="library-section-title"><h2>按题型</h2><span>顺序 / 随机</span></div>
+      <div class="library-block" id="librarySections"></div>
+      <div class="library-section-title"><h2>知识专项</h2><span>按内容分类</span></div>
+      <div class="library-block" id="libraryTopics"></div>
+      <div class="tip-card">
+        <div class="tip-icon"><svg class="icon"><use href="#i-info"></use></svg></div>
+        <div><b>怎么练更高效？</b><p>先用顺序练习过一遍，再用随机练习查漏补缺；错题会自动进入错题本，考前用模拟考试检验。</p></div>
+      </div>
+    </section>
+
+    <!-- WRONG -->
+    <section id="view-wrong" class="view">
+      <header class="page-head">
+        <div><div class="eyebrow">Mistake Log</div><h1>错题本</h1><div class="sub">答对后自动移出，反复打磨薄弱点</div></div>
+        <span class="pill" id="wrongPill">0 题</span>
+      </header>
+      <div id="wrongHero"></div>
+      <div class="review-list" id="wrongList"></div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="view-fav" class="view">
+      <header class="page-head">
+        <div><div class="eyebrow">Saved Questions</div><h1>收藏夹</h1><div class="sub">把容易混淆的知识点先收进来</div></div>
+        <span class="pill" id="favPill">0 题</span>
+      </header>
+      <div id="favHero"></div>
+      <div class="review-list" id="favList"></div>
+    </section>
+
+    <!-- ME -->
+    <section id="view-me" class="view">
+      <header class="page-head" style="padding-bottom:4px">
+        <div><div class="eyebrow">My Progress</div><h1>我的</h1></div>
+      </header>
+      <div id="meProfile"></div>
+      <div class="stats-grid" id="meStats"></div>
+
+      <div class="me-section">
+        <div class="me-section-title">每日航速 <span>保持节奏</span></div>
+        <div class="panel goal-panel" id="meGoal"></div>
+      </div>
+
+      <div class="me-section">
+        <div class="me-section-title">学习偏好</div>
+        <div class="panel" id="meSettings"></div>
+      </div>
+
+      <div class="me-section">
+        <div class="me-section-title">最近记录 <span id="historyCount"></span></div>
+        <div class="panel history-list" id="meHistory"></div>
+      </div>
+
+      <div class="me-section">
+        <div class="me-section-title">关于题库</div>
+        <div class="panel about-panel">
+          <h3><svg class="icon" style="width:16px;height:16px"><use href="#i-info"></use></svg>航海技术导论习题（2026级）</h3>
+          <p>本应用收录 PDF 中的 380 道习题：单选题 310 道、判断题 70 道。题目和答案按原资料整理，仅做格式与明显录入错误的修补；如遇答案争议，请以教材和任课教师讲解为准。</p>
+          <div class="about-tags"><span>共 380 题</span><span>PWA 离线</span><span>数据保存在本机</span><span>无需登录</span></div>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <button class="btn btn-danger btn-block" data-action="reset-data">
+          <svg class="icon"><use href="#i-refresh"></use></svg> 重置全部学习数据
+        </button>
+        <div class="danger-note">会清除答题记录、错题本、收藏和模拟考试进度</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB BAR -->
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab-btn active" data-action="nav" data-view="home"><svg class="icon"><use href="#i-home"></use></svg><span>首页</span></button>
+    <button class="tab-btn" data-action="nav" data-view="library"><svg class="icon"><use href="#i-book"></use></svg><span>题库</span></button>
+    <button class="tab-btn" data-action="nav" data-view="wrong"><svg class="icon"><use href="#i-wrong"></use></svg><span>错题</span></button>
+    <button class="tab-btn" data-action="nav" data-view="fav"><svg class="icon"><use href="#i-star"></use></svg><span>收藏</span></button>
+    <button class="tab-btn" data-action="nav" data-view="me"><svg class="icon"><use href="#i-user"></use></svg><span>我的</span></button>
+  </nav>
+
+  <!-- QUIZ LAYER -->
+  <div id="quizLayer" class="layer" hidden>
+    <div class="quiz-top">
+      <button class="icon-btn" data-action="quit-quiz" aria-label="返回">
+        <svg class="icon"><use href="#i-arrow-left"></use></svg>
+      </button>
+      <div class="quiz-title">
+        <b id="quizTitle">顺序练习</b>
+        <span id="quizSub">共 380 题</span>
+      </div>
+      <div id="quizTopRight"></div>
+    </div>
+    <div class="quiz-progress">
+      <div class="quiz-progress-line">
+        <span class="quiz-progress-text" id="quizProgressText">1 / 380</span>
+        <div class="progress-track"><i id="quizBar"></i></div>
+        <span class="exam-timer" id="examTimer" hidden>剩余 50:00</span>
+      </div>
+    </div>
+    <div class="quiz-scroll" id="quizScroll">
+      <div id="quizBody"></div>
+    </div>
+    <div class="quiz-footer" id="quizFooter"></div>
+  </div>
+
+  <!-- RESULT LAYER -->
+  <div id="resultLayer" class="layer result-layer" hidden>
+    <div class="result-shell" id="resultShell"></div>
+  </div>
+
+  <!-- SHEET OVERLAY -->
+  <div id="sheetLayer" class="overlay" hidden>
+    <div class="sheet" id="sheetPanel"></div>
+  </div>
+
+  <!-- DIALOG OVERLAY -->
+  <div id="dialogLayer" class="overlay dialog-overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-icon" id="dialogIcon"><svg class="icon"><use href="#i-info"></use></svg></div>
+      <h2 id="dialogTitle">提示</h2>
+      <p id="dialogMessage"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="dialogCancel" data-action="dialog-cancel">取消</button>
+        <button class="btn btn-primary" id="dialogOk" data-action="dialog-ok">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"id":"S1","section":"single","number":1,"question":"公制水尺中数字的高度及相邻数字间的间距是。","options":["6cm","10cm","12cm","15cm"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"10cm"},{"id":"S2","section":"single","number":2,"question":"如平静水面看水尺为8.5m，其水线是位于。","options":["数字8的下缘","数字8的上缘","数字6的下缘","数字4的上缘"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"数字4的上缘"},{"id":"S3","section":"single","number":3,"question":"载重线标志中“S”水平线段表示。","options":["热带载重线","冬季载重线","夏季载重线","淡水载重线"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"夏季载重线"},{"id":"S4","section":"single","number":4,"question":"船舶船名、船籍港标志的位置应该是。","options":["船名写在船首，船籍港写在船尾","船名写在首尾，船籍港写在船尾","船名写在船尾，船籍港写在船首","船名写在船首，船籍港写在首尾"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"船名写在首尾，船籍港写在船尾"},{"id":"S5","section":"single","number":5,"question":"SOLAS公约规定，载客超过就视为客船。","options":["10人","11人","12人","13人"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"12人"},{"id":"S6","section":"single","number":6,"question":"全集装箱船的特点是。I、舱口宽大；II、多层甲板；III、双层壳；IV、货舱有箱格导轨装置。","options":["I、II","I、II、III","II、III、IV","I、III、IV"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、III、IV"},{"id":"S7","section":"single","number":7,"question":"通常情况下，表示船舶载货重量能力大小的指标是。","options":["净载重量NDW","满载排水量","总吨位GT","总载重量DW"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"净载重量NDW"},{"id":"S8","section":"single","number":8,"question":"主船体两舷舷侧在前部的线型弯曲部分称之为：","options":["船首(船端)","船头","首舷(首部)","首端"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"首舷(首部)"},{"id":"S9","section":"single","number":9,"question":"船舶外板(又称船壳板)是指主船体中的：","options":["船底板","舷侧外板","舭部","构成船底、舷侧及舭部外壳的板"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"构成船底、舷侧及舭部外壳的板"},{"id":"S10","section":"single","number":10,"question":"上层连续甲板是指：","options":["船体的最高一层甲板","船体的最高一层全通甲板","水密横舱壁上伸到达的连续甲板","平台甲板"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"船体的最高一层全通甲板"},{"id":"S11","section":"single","number":11,"question":"上甲板以上，由一舷伸至另一舷的围蔽建筑称之为：","options":["上层建筑","甲板室","深舱","首尾尖舱"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"上层建筑"},{"id":"S12","section":"single","number":12,"question":"通常设有信号灯架，探照灯和罗经的甲板称为：","options":["驾驶甲板","上层建筑甲板","艇甲板","罗经甲板"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"罗经甲板"},{"id":"S13","section":"single","number":13,"question":"驾驶室、海图室和引航员房间都布置在：","options":["顶甲板","驾驶甲板","艇甲板","起居甲板"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"驾驶甲板"},{"id":"S14","section":"single","number":14,"question":"有首侧推器的船舶，其标志绘在：","options":["球鼻首标志前面","球鼻首标志上面","球鼻首标志后面","球鼻首标志下面"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"球鼻首标志后面"},{"id":"S15","section":"single","number":15,"question":"公制水尺中数字的高度及相邻数字间的间距是：","options":["6cm","10cm","12cm","15cm"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"10cm"},{"id":"S16","section":"single","number":16,"question":"如平静水面看水尺为8.5m，其水线是位于：","options":["数字8的下缘","数字8的上缘","数字6的下缘","数字4的上缘"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"数字4的上缘"},{"id":"S17","section":"single","number":17,"question":"载重线圆圈的中心应位于：","options":["船中以前1/4船长处","船中以后1/4船长处","船中处","船中略后"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"船中处"},{"id":"S18","section":"single","number":18,"question":"载重线标志中“S”水平线段表示：","options":["热带载重线","冬季载重线","夏季载重线","淡水载重线"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"夏季载重线"},{"id":"S19","section":"single","number":19,"question":"船舶船名、船籍港标志的位置应该是：","options":["船名写在船首，船籍港写在船尾","船名写在首尾，船籍港写在船尾","船名写在船尾，船籍港写在船首","船名写在船首，船籍港写在首尾"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"船名写在首尾，船籍港写在船尾"},{"id":"S20","section":"single","number":20,"question":"国际航线船舶的船尾标志一般有：I、船名；II、船籍港；III、国际海事组织(IMO)统一编号。","options":["I、II","I、III","II、III","I、II、III"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III"},{"id":"S21","section":"single","number":21,"question":"下列有关烟囱标志表述正确的是：I、有以表示船舶所属公司；II、勘划于烟囱左右两侧的高处；III、由中国船级社统一规定其颜色和图案。","options":["I、II","I、III","II、III","I、II、III"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II"},{"id":"S22","section":"single","number":22,"question":"最大长度是指：","options":["从首柱最前端到尾柱最后端的水平距离","从首柱前缘量到尾柱后缘的水平距离","从船首最前端到船尾最后端的水平距离","从首柱前缘量到舵柱后缘的水平距离"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"从船首最前端到船尾最后端的水平距离"},{"id":"S23","section":"single","number":23,"question":"SOLAS公约规定，载客超过______就视为客船。","options":["10人","11人","12人","13人"],"answer":"C","type":"single","typeLabel":"单选题","topic":"ship","answerText":"12人"},{"id":"S24","section":"single","number":24,"question":"下列有关客船特点表述正确的是：I、具有良好的操纵性能；II、上层建筑高大；III、具有较好的抗沉性；IV、单层甲板。","options":["I、II","I、II、III","I、II、IV","I、II、III、IV"],"answer":"B","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III"},{"id":"S25","section":"single","number":25,"question":"有些矿砂船货舱横剖面设计成漏斗形的目的是：I、提高船舶重心；II、便于清舱；III、改善船舶稳性。","options":["I、II","II、III","I、III","I、II、III"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III"},{"id":"S26","section":"single","number":26,"question":"全集装箱船的特点是：I、舱口宽大；II、多层甲板；III、双层壳；IV、货舱有箱格导轨装置。","options":["I、II","I、II、III","II、III、IV","I、III、IV"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、III、IV"},{"id":"S27","section":"single","number":27,"question":"集装箱船船体的基本结构形式为：I、双层底；II、双层壳舷侧；III、双层壳舷侧的顶部设置有抗扭箱结构。","options":["I、II、III","I、II","II、III","I、III"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III"},{"id":"S28","section":"single","number":28,"question":"木材船的特点是：I、舱口大、舱内无支柱；II、甲板强度要求高；III、舷墙较高；IV、起货机安装于桅楼平台上。","options":["I、II、III","II、III、IV","I、III、IV","I、II、III、IV"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III、IV"},{"id":"S29","section":"single","number":29,"question":"散装货船货舱横剖面设计成棱形的目的是：I、可减少平舱工作；II、保证装满货舱；III、确保稳性。","options":["I、II","II、III","I、III","I、II、III"],"answer":"D","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III"},{"id":"S30","section":"single","number":30,"question":"矿砂船的特点是：I、货舱口较宽大；II、双层底高；III、内底板均采用加厚措施；IV、有的对货舱采取重货加强措施；V、货舱两侧的边舱较小。","options":["I、II、III、IV","II、III、V","I、II、III、IV、V","I、II、III"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"I、II、III、IV"},{"id":"S31","section":"single","number":31,"question":"新建中型以上油船船体结构设计为：","options":["双层底与双层船壳","单层底与单层船壳","单层底与单层船壳","双层底与单层船壳"],"answer":"A","type":"single","typeLabel":"单选题","topic":"ship","answerText":"双层底与双层船壳"},{"id":"S32","section":"single","number":32,"question":"船舶强度大，马力大，稳性、浮力较好，但船体较小的船舶称为：","options":["破冰船","航标船","海洋开发船","拖船"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"拖船"},{"id":"S33","section":"single","number":33,"question":"双层底的作用是：I、增强船体总纵强度和船底局部强度；II、用作油水舱；也可作压载水舱调整船舶吃水；III、增加船舶抗沉能力和承受舱内货物和机械设备的负载。","options":["I、II","I、III","II、III","I、II、III"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"I、II、III"},{"id":"S34","section":"single","number":34,"question":"船体首部设置球鼻首的主要作用是：","options":["增加速度","增加首部强度","减少水阻力","减少兴波阻力"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"减少兴波阻力"},{"id":"S35","section":"single","number":35,"question":"下列不属于船舶总载重量的是。","options":["螺旋桨","备件","固定压载","船员行李"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"螺旋桨"},{"id":"S36","section":"single","number":36,"question":"通常情况下，杂货船的包装舱容散装舱容。","options":["大于","小于","等于","不能确定"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"小于"},{"id":"S37","section":"single","number":37,"question":"商船水尺读数表示。","options":["水面至水底深度","水面到船底深度","水底至船底深度","水线到甲板的高度"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"水面到船底深度"},{"id":"S38","section":"single","number":38,"question":"水尺是刻划在船壳板上的。","options":["载重线标志","吃水标志","吨位标志","干舷标志"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"吃水标志"},{"id":"S39","section":"single","number":39,"question":"当船舶从淡水水域驶入海水水域时。","options":["吃水增大","吃水减小","吃水不变","变化趋势不定"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"吃水减小"},{"id":"S40","section":"single","number":40,"question":"船舶的储备浮力是指。","options":["水密空间的大小","保留的排水体积","所保留的干舷高度值","设计水线以上船体水密空间所提供的浮力"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"设计水线以上船体水密空间所提供的浮力"},{"id":"S41","section":"single","number":41,"question":"船舶干舷越大，表示船舶的越大。","options":["纵强度","设计吃水","吃水差","储备浮力"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"储备浮力"},{"id":"S42","section":"single","number":42,"question":"同一船舶装货越多，其干舷越，储备浮力就越。","options":["小；小","小；大","大；小","大；大"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"小；小"},{"id":"S43","section":"single","number":43,"question":"普通干散货船的热带载重线用英文字母表示。","options":["F","LT","T","R"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"T"},{"id":"S44","section":"single","number":44,"question":"国际航行船舶载重线标志中的夏季载重线是以标有的水平线段表示的。","options":["F","X","S","T"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"S"},{"id":"S45","section":"single","number":45,"question":"在远洋船舶的载重线标志中的中心垂直线通过船中。","options":["吨位标志","载重线圈","载重线标志中的竖线","船舶最宽处"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"载重线圈"},{"id":"S46","section":"single","number":46,"question":"船舶的载重线标志通常标绘于。","options":["船首两舷","船尾两舷","船中两舷","船舶设计水线上"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"船中两舷"},{"id":"S47","section":"single","number":47,"question":"船舶勘绘载重线标志的目的是。","options":["限制船中的最大平均吃水","标明载重线位置以断其是否超载","确保船舶具备最小干舷","以上都是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"以上都是"},{"id":"S48","section":"single","number":48,"question":"通常情况下，表示船舶载货重量能力大小的指标是。","options":["净载重量NDW","满载排水量","总吨位GT","总载重量DW"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"净载重量NDW"},{"id":"S49","section":"single","number":49,"question":"船舶水尺标志分为米制和英制两种，其中米制水尺标志的字高是多少。","options":["6厘米","8厘米","10厘米","12厘米"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"10厘米"},{"id":"S50","section":"single","number":50,"question":"船舶载重线标志作用是。","options":["作为船舶在不同条件下的载重量限制","船中标志","船舶的一种装饰","以上都是"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"作为船舶在不同条件下的载重量限制"},{"id":"S51","section":"single","number":51,"question":"球鼻首标志绘在船首两侧：","options":["满载水线以下","半载水线以下","满载水线以上","空载水线以上"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"满载水线以上"},{"id":"S52","section":"single","number":52,"question":"有首侧推器的船舶，其标志绘在：","options":["球鼻首标志前面","球鼻首标志上面","球鼻首标志后面","球鼻首标志下面"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"球鼻首标志后面"},{"id":"S53","section":"single","number":53,"question":"公制水尺中数字的高度及相邻数字间的间距是：","options":["6cm","10cm","12cm","15cm"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"10cm"},{"id":"S54","section":"single","number":54,"question":"英制水尺中数字的高度及相邻数字间的间距是：","options":["6in","10in","12in","15in"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"6in"},{"id":"S55","section":"single","number":55,"question":"平静水面看水尺时，如读得整数，则是水线在：","options":["数字的上缘为准","数字的中间为准","数字的下缘为准","两相邻数字的中间为准"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"数字的下缘为准"},{"id":"S56","section":"single","number":56,"question":"平静水面中，当水面与吃水标志数字下端相切时，吃水的正确读取方法是：","options":["以该数字为准","相切处按比例读取","以相切处相邻两数字的平均值为准","以水面下第一数字为准"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"以该数字为准"},{"id":"S57","section":"single","number":57,"question":"有波浪时看水尺，应以水线在：","options":["波浪的最高点为准","波浪的最底点为准","波浪高、低点的平均值为准","估算为准"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"波浪高、低点的平均值为准"},{"id":"S58","section":"single","number":58,"question":"如平静水面看水尺为8.5m，其水线是位于：","options":["数字8的下缘","数字8的上缘","数字6的下缘","数字4的上缘"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"数字4的上缘"},{"id":"S59","section":"single","number":59,"question":"平静水面中，当水面与数字的下端相切时，则船舶的吃水为：","options":["该数字","该数字加字高","该数字加1/2字高","该数字减字高"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"该数字"},{"id":"S60","section":"single","number":60,"question":"载重线圆圈的中心应位于：","options":["船中以前1/4船长处","船中以后1/4船长处","船中处","船中略后"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"船中处"},{"id":"S61","section":"single","number":61,"question":"下列不同区带、区域和季节期最大吃水限制线上边缘通过载重线圆圈中心的是：","options":["热带载重线","夏季载重线","冬季载重线","夏季淡水载重线"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"夏季载重线"},{"id":"S62","section":"single","number":62,"question":"载重线标志中“TF”水平线段表示：","options":["夏季载重线","热带载重线","热带淡水载重线","淡水载重线"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"热带淡水载重线"},{"id":"S63","section":"single","number":63,"question":"载重线标志中“S”水平线段表示：","options":["热带载重线","冬季载重线","夏季载重线","淡水载重线"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"夏季载重线"},{"id":"S64","section":"single","number":64,"question":"以______度量最大吃水限制线。","options":["载重线的上边缘为准","载重线的下边缘为准","载重线的中线为准","夏季载重线为准"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"载重线的下边缘为准"},{"id":"S65","section":"single","number":65,"question":"干舷大小是衡量船舶______的重要标志。","options":["纵倾大小","储备浮力大小","稳性大小","强度大小"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"储备浮力大小"},{"id":"S66","section":"single","number":66,"question":"从甲板线上边缘垂直向下至载重线圆圈中心的距离等于：","options":["船舶的干舷","所核定的夏季干舷","船舶当时的干舷","船舶的稳性高度"],"answer":"B","type":"single","typeLabel":"单选题","topic":"marks","answerText":"所核定的夏季干舷"},{"id":"S67","section":"single","number":67,"question":"载重线标志的作用有：I、确定船舶干舷；II、限制船舶的装载量；III、确定船舶的总吨位；IV、保证船舶具有足够的储备浮力。","options":["I、II","I、II、III","I、II、IV","I、II、III、IV"],"answer":"C","type":"single","typeLabel":"单选题","topic":"marks","answerText":"I、II、IV"},{"id":"S68","section":"single","number":68,"question":"国际航线船舶的船尾标志一般有：I、船名；II、船籍港；III、国际海事组织(IMO)统一编号。","options":["I、II","I、III","II、III","I、II、III"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"I、II、III"},{"id":"S69","section":"single","number":69,"question":"全集装箱船的特点是______。I、舱口宽大；II、多层甲板；III、双层壳；IV、货舱有箱格导轨装置。","options":["I、II","I、II、III","II、III、IV","I、III、IV"],"answer":"D","type":"single","typeLabel":"单选题","topic":"marks","answerText":"I、III、IV"},{"id":"S70","section":"single","number":70,"question":"通常情况下，表示船舶载货重量能力大小的指标是______。","options":["净载重量NDW","满载排水量","总吨位GT","总载重量DW"],"answer":"A","type":"single","typeLabel":"单选题","topic":"marks","answerText":"净载重量NDW"},{"id":"S71","section":"single","number":71,"question":"航海上进行精度较高的计算时，通常将地球当作。","options":["圆球体","椭球体","椭圆体","不规则几何体"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"椭球体"},{"id":"S72","section":"single","number":72,"question":"所谓“地理纬度”(Lat)是指。","options":["地球上某点的法线与赤道面的交角","地球椭圆子午线上某点和地心连线与赤道面的交角","某点在地球椭圆子午线上的法线与赤道面的交角","地球上某点和地心连线与赤道面的交角"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"某点在地球椭圆子午线上的法线与赤道面的交角"},{"id":"S73","section":"single","number":73,"question":"已知起航点纬度j1=25°10¢N，到达点纬度j2=30°18¢N，则两地间纬差Dj为。","options":["55°28¢N","5°08¢S","5°08¢N","55°28¢S"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"5°08¢N"},{"id":"S74","section":"single","number":74,"question":"航海上是在上确定方向的。","options":["测者地面真地平平面","测者真地平平面","测者子午圈平面","测者卯酉圈平面"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"测者地面真地平平面"},{"id":"S75","section":"single","number":75,"question":"地理坐标的基准线是。","options":["经线、纬线","赤道、经线","格林子午圈；纬圈","赤道、格林子午线"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"赤道、格林子午线"},{"id":"S76","section":"single","number":76,"question":"航海上划分方向的方法中最常用的是。","options":["半圆周法","圆周法","罗经点法","四点方位法"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周法"},{"id":"S77","section":"single","number":77,"question":"半圆方向120°SW换算成圆周方向为。","options":["240°","210°","330°","300°"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"300°"},{"id":"S78","section":"single","number":78,"question":"用罗经点划分方向，相邻两罗经点间的夹角为。","options":["11°30¢","22°30¢","11°15¢","45°"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"11°15¢"},{"id":"S79","section":"single","number":79,"question":"舷角(Q)是。","options":["船首尾线至物标方位线的夹角","物标的方向","真航向减去真方位","真北至物标方位线的夹角"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船首尾线至物标方位线的夹角"},{"id":"S80","section":"single","number":80,"question":"真航向TC是。","options":["船舶航行的方向","船首尾线的方向","船首向","船舶航行时真北至船首尾线的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船舶航行时真北至船首尾线的夹角"},{"id":"S81","section":"single","number":81,"question":"某船真航向TC040°，测得某物标真方位TB050°，则该物标的舷角Q为。","options":["10°","10°右","50°","10°左"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"10°右"},{"id":"S82","section":"single","number":82,"question":"某船真航向TC060˚，该船右正横某物标的真方位TB为。","options":["150˚","330˚","090˚","060˚"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"150˚"},{"id":"S83","section":"single","number":83,"question":"若已知某轮陀螺航向GC=160°，陀螺罗经差△G+3°，则该轮真航向为。","options":["163°","160°","157°","161°"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"163°"},{"id":"S84","section":"single","number":84,"question":"若已知某轮罗航向CC=000°，罗经差3°W，，则该轮真航向TC为。","options":["359°","357°","003°","001°"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"357°"},{"id":"S85","section":"single","number":85,"question":"陀螺方位GB是。","options":["真北和航向线之间的夹角","真北和方位线之间的夹角","陀螺北和航向线之间的夹角","陀螺北和方位线之间的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"陀螺北和方位线之间的夹角"},{"id":"S86","section":"single","number":86,"question":"测者眼高为16m，物标高程为16m，则测者能见地平距离为海里。","options":["6.27","8.36","14.63","16.72"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"8.36"},{"id":"S87","section":"single","number":87,"question":"1海里的标准长度是。","options":["1852.25m","1852m","1845m","1861m"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"1852m"},{"id":"S88","section":"single","number":88,"question":"某轮船速11节，顺风逆流航行，流速2节，风使船加速1节，则相对速度是节(kn)。","options":["11","10","9","12"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"12"},{"id":"S89","section":"single","number":89,"question":"在海图作业中，ΔC表示。","options":["真航向","罗航向","罗经差","陀罗差"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"罗经差"},{"id":"S90","section":"single","number":90,"question":"海图标题栏通常包括下列哪些内容？I、图名；Ⅱ、图号；Ⅲ、图幅；Ⅳ、比例尺；Ⅴ、计量单位；Ⅵ、出版和发行情况。","options":["I~Ⅳ","I~Ⅴ","I、Ⅳ、Ⅴ","Ⅱ、Ⅲ、Ⅵ"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"I、Ⅳ、Ⅴ"},{"id":"S91","section":"single","number":91,"question":"某轮计划航向045°，驶真航向045°，连续定位法实测航迹向050°，则该轮实测风流压差和修正风流压差后应驶的真航向分别为。","options":["+5°.040°","+5°，050°","一5°，040°","一5°，050°"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"+5°.040°"},{"id":"S92","section":"single","number":92,"question":"安全水域标的作用有_。","options":["指明该标四周均为可航水域","用作中线标志或航道中央标志","代替方位标志或侧面标志指示接近陆地","以上都是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"以上都是"},{"id":"S93","section":"single","number":93,"question":"方位标志设立在危险物的______，其______为可航水域。","options":["同名侧，同名侧","异名侧，异名侧","同名侧，异名侧","异名侧，同名侧"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"同名侧，同名侧"},{"id":"S94","section":"single","number":94,"question":"孤立危险标顶标为。","options":["上下两垂直黑色圆锥","上下两垂直黑色圆球","单个红色圆球","单个黑色圆球"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"上下两垂直黑色圆球"},{"id":"S95","section":"single","number":95,"question":"某航标顶标为两黑色圆锥，尖对尖，则该标为_。","options":["东方位标","南方位标","西方位标","北方位标"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"西方位标"},{"id":"S96","section":"single","number":96,"question":"推荐航道左侧标位于推荐航道的______，其______为推荐航道。","options":["左侧，左侧","右侧，右侧","左侧，右侧","右侧，左侧"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"左侧，右侧"},{"id":"S97","section":"single","number":97,"question":"沿海航行，发现某浮标标身为红白相间竖纹，则船舶应_。","options":["避开该标航行","靠近该标航行","从该标左侧通行","从该标右侧通行"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"靠近该标航行"},{"id":"S98","section":"single","number":98,"question":"我国沿海航行，发现一红色柱形浮标，其上有一红色罐形顶标，该标为。","options":["左侧标","右侧标","推荐航道左侧标","推荐航道右侧标"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"左侧标"},{"id":"S99","section":"single","number":99,"question":"IALA浮标制度规则规定，B区域左侧标的顶标特征为。","options":["红色罐形","红色锥形","绿色罐形","绿色锥形"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"绿色罐形"},{"id":"S100","section":"single","number":100,"question":"如某船在英吉利海峡发现一浮标，标身颜色为上黑下黄横纹，则危险物位于其。","options":["北侧","东侧","南侧","西侧"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"南侧"},{"id":"S101","section":"single","number":101,"question":"海图图式“”表示。","options":["引航站","限制区界限","无线电报告点","生产平台、井架"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"无线电报告点"},{"id":"S102","section":"single","number":102,"question":"英版海图底质注记中，缩写“S”表示：","options":["石","沙","泥","砾"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"沙"},{"id":"S103","section":"single","number":103,"question":"海图图式“”表示。","options":["引航站","限制区界限","无线电报告点","生产平台、井架"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"引航站"},{"id":"S104","section":"single","number":104,"question":"英版海图图式“”表示。","options":["危险沉船，水深≤20米","危险沉船，水深≤28米","非危险沉船，水深>20米","非危险沉船，水深>28米"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"危险沉船，水深≤28米"},{"id":"S105","section":"single","number":105,"question":"通常情况下，实际水深与图注水深之差。","options":["大于0","小于0","等于0","无法确定"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"大于0"},{"id":"S106","section":"single","number":106,"question":"英版海图图式“+”表示。","options":["干出礁","暗礁","非危险暗礁","适淹礁"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"暗礁"},{"id":"S107","section":"single","number":107,"question":"在海图作业中，CA表示。","options":["计划航向","推算航迹向","风中航迹向","真航向"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"计划航向"},{"id":"S108","section":"single","number":108,"question":"在海图作业中，CG表示。","options":["真航向","罗航向","计划航向","推算航迹向"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"推算航迹向"},{"id":"S109","section":"single","number":109,"question":"船舶在航行中测到的风是（），它的方向是指它的（）。","options":["视风/来向","真风/来向","真风/去向","视风/去向"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"视风/来向"},{"id":"S110","section":"single","number":110,"question":"确定风压差(leeway)正负的方法是。","options":["东风为正.西风为负","东风为负，西风为正","左舷受风为正，右舷受风为负","左舷受风为负，右舷受风为正"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"左舷受风为正，右舷受风为负"},{"id":"S111","section":"single","number":111,"question":"地理经度和地理纬度的度量范围分别是。","options":["0~90º、0~90º","0~180º、0~180º","0~90º、0~180º","0~180º、0~90º"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"0~180º、0~90º"},{"id":"S112","section":"single","number":112,"question":"航向正东，受北风、北流影响，则风压差α与流压差β为。","options":["α>0，β>O","α<0，β<0","α>0，β<0","a<0，β>0"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"α>0，β<0"},{"id":"S113","section":"single","number":113,"question":"英版海图上某灯塔的灯质为FL(2)10S25m18M，灯高为。","options":["10","25","18","2"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"25"},{"id":"S114","section":"single","number":114,"question":"若船舶航向正东，受四级北风，取α3°，北流影响，β取5°，则γ为。","options":["+8°","-8°","+2°","-2°"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"-2°"},{"id":"S115","section":"single","number":115,"question":"航海上，公式De(nmile)=2.09是用于计算______。","options":["测者能见地平距离","物标能见地平距离","物标地理能见距离","雷达地理能见距离"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"测者能见地平距离"},{"id":"S116","section":"single","number":116,"question":"设物标高度为H(单位：m)，测者眼高为e(单位：m)，则理论上物标能见地平距离DH(单位：nmile)为______。","options":["2.09","2.09","2.09+2.09","2.20"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"2.09"},{"id":"S117","section":"single","number":117,"question":"物标高度为H(单位：m)，测者眼高为e(单位：m)，则理论上物标地理能见距离D˚(单位：nmile)为______。","options":["2.09","2.09","2.09+2.09","2.20"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"2.09+2.09"},{"id":"S118","section":"single","number":118,"question":"测者眼高为9m，物标高程为16m，则测者能见地平距离为______海里。","options":["6.27","8.36","14.63","6.67"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"6.27"},{"id":"S119","section":"single","number":119,"question":"测者眼高为16m，物标高程为16m，则物标能见地平距离为______海里。","options":["6.27","8.36","14.63","16.72"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"8.36"},{"id":"S120","section":"single","number":120,"question":"测者眼高为16m，物标高程为25m，则物标地理能见距离为______海里。","options":["6.27","8.36","10.45","18.81"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"18.81"},{"id":"S121","section":"single","number":121,"question":"测者眼高为9m，物标高程为36m，则物标地理能见距离为______海里。","options":["6.27","12.54","18.81","19.84"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"18.81"},{"id":"S122","section":"single","number":122,"question":"在NE半圆，半圆方向换算为圆周方向的法则是：","options":["圆周方向=半圆方向","圆周方向=180º-半圆方向","圆周方向=180º+半圆方向","圆周方向=360º-半圆方向"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周方向=半圆方向"},{"id":"S123","section":"single","number":123,"question":"在SE半圆，半圆方向换算为圆周方向的法则是：","options":["圆周方向=半圆方向","圆周方向=180º-半圆方向","圆周方向=180º+半圆方向","圆周方向=360º-半圆方向"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周方向=180º-半圆方向"},{"id":"S124","section":"single","number":124,"question":"在NW半圆，半圆方向换算为圆周方向的法则是：","options":["圆周方向=半圆方向","圆周方向=180º-半圆方向","圆周方向=180º+半圆方向","圆周方向=360º-半圆方向"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周方向=360º-半圆方向"},{"id":"S125","section":"single","number":125,"question":"在SW半圆，半圆方向换算为圆周方向的法则是：","options":["圆周方向=半圆方向","圆周方向=180º-半圆方向","圆周方向=180º+半圆方向","圆周方向=360º-半圆方向"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周方向=180º+半圆方向"},{"id":"S126","section":"single","number":126,"question":"航海上划分方向的方法中最常用的是：","options":["半圆周法","圆周法","罗经点法","四点方位法"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"圆周法"},{"id":"S127","section":"single","number":127,"question":"航海上是在______上确定方向的。","options":["测者真地平平面","测者地面真地平平面","测者子午圈平面","测者卯酉圈平面"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"测者地面真地平平面"},{"id":"S128","section":"single","number":128,"question":"位于地理北极的测者，其真北方向为：","options":["无真北方向","任意方向","向上","向前"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"无真北方向"},{"id":"S129","section":"single","number":129,"question":"位于地理南极的测者，其真北方向为：","options":["无真北方向","任意方向","向上","向前"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"任意方向"},{"id":"S130","section":"single","number":130,"question":"用罗经点划分方向，相邻两罗经点间的夹角为：","options":["11º30'","22º30'","11º15'","45º"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"11º30'"},{"id":"S131","section":"single","number":131,"question":"半圆方向120ºSE换算成圆周方向为：","options":["030º","060º","120º","150º"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"060º"},{"id":"S132","section":"single","number":132,"question":"半圆方向120ºSW换算成圆周方向为：","options":["210º","240º","300º","330º"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"300º"},{"id":"S133","section":"single","number":133,"question":"半圆方向30ºNE换算成圆周方向为：","options":["300º","150º","330º","030º"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"030º"},{"id":"S134","section":"single","number":134,"question":"半圆方向30ºNW换算成圆周方向为：","options":["210º","240º","300º","330º"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"330º"},{"id":"S135","section":"single","number":135,"question":"舷角是______。","options":["船首尾线至物标方位线的夹角","物标的方向","真航向减去真方位","真北至物标方位线的夹角"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船首尾线至物标方位线的夹角"},{"id":"S136","section":"single","number":136,"question":"真航向是______。","options":["船舶航行的方向","船首尾线的方向","船首向","船舶航行时真北至船首尾线的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船舶航行时真北至船首尾线的夹角"},{"id":"S137","section":"single","number":137,"question":"真方位是______。","options":["船首尾线至物标方位线的夹角","物标的方向","真航向减去真方位","真北至船舶与物标连线的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"真北至船舶与物标连线的夹角"},{"id":"S138","section":"single","number":138,"question":"某船真航向060º，该船舷角330º处某物标的真方位为：","options":["30º","030º","270º","390º"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"030º"},{"id":"S139","section":"single","number":139,"question":"某船真航向060º，该船右正横某物标的真方位为：","options":["150º","330º","090º","060º"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"150º"},{"id":"S140","section":"single","number":140,"question":"陀罗方位是______。","options":["真北和陀螺北之间的夹角","真北和方位线之间的夹角","陀螺北和航向线之间的夹角","陀螺北和方位线之间的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"陀螺北和方位线之间的夹角"},{"id":"S141","section":"single","number":141,"question":"真航向是______。","options":["真北和陀螺北之间的夹角","真北和航向线之间的夹角","陀螺北和航向线之间的夹角","真北和方位线之间的夹角"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"真北和航向线之间的夹角"},{"id":"S142","section":"single","number":142,"question":"真方位是______。","options":["真北和陀螺北之间的夹角","真北和航向线之间的夹角","陀螺北和方位线之间的夹角","真北和方位线之间的夹角"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"真北和方位线之间的夹角"},{"id":"S143","section":"single","number":143,"question":"真航向是______。","options":["真北和航向线之间的夹角","真北和方位线之间的夹角","陀螺北和航向线之间的夹角","陀螺北和方位线之间的夹角"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"真北和航向线之间的夹角"},{"id":"S144","section":"single","number":144,"question":"真方位是______。","options":["真北和航向线之间的夹角","真北和方位线之间的夹角","陀螺北和航向线之间的夹角","陀螺北和方位线之间的夹角"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"真北和方位线之间的夹角"},{"id":"S145","section":"single","number":145,"question":"下列有关真航向度量的说法中，正确的是：","options":["由真北逆时针度量到航向线，度量范围000º~360º","由真北顺时针度量到航向线，度量范围000º~360º","由陀螺北逆时针度量到航向线，度量范围000º~360º","由陀螺北顺时针度量到航向线，度量范围000º~360º"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"由真北顺时针度量到航向线，度量范围000º~360º"},{"id":"S146","section":"single","number":146,"question":"下列有关真方位度量的说法中，正确的是：","options":["由真北逆时针度量到物标方位线，度量范围000º~360º","由真北顺时针度量到物标方位线，度量范围000º~360º","由陀螺北逆时针度量到物标方位线，度量范围000º~360º","由陀螺北顺时针度量到物标方位线，度量范围000º~360º"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"由真北顺时针度量到物标方位线，度量范围000º~360º"},{"id":"S147","section":"single","number":147,"question":"相对计程仪显示的航速是______。","options":["船舶在各种风流情况下的对水航速","船舶在各种风流情况下的对地航速","船舶在仅仅受到风的影响下的对水航速","船舶在仅仅受到流的影响下的对水航速"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船舶在各种风流情况下的对水航速"},{"id":"S148","section":"single","number":148,"question":"绝对计程仪显示的航速是______。","options":["船舶在各种风流情况下的对水航速","船舶在各种风流情况下的对地航速","船舶在仅仅受到风的影响下的对水航速","船舶在仅仅受到流的影响下的对水航速"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"船舶在各种风流情况下的对地航速"},{"id":"S149","section":"single","number":149,"question":"船速是船舶在______情况下的航行速度。","options":["无风流","有风无流","有流无风","有风流"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"无风流"},{"id":"S150","section":"single","number":150,"question":"某轮船速12kn，航行2h后相对计程仪读数差为24'.0，计程仪改正率ΔL=0%，已知该轮实际航程为24nmile，则该轮航行在______中。","options":["无风流","有风无流","有流无风","有风流"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"无风流"},{"id":"S151","section":"single","number":151,"question":"某轮船速12kn，逆风逆流航行，流速1kn，风使船减速1kn，则1h后船舶对水航程为：","options":["9nmile","10nmile","11nmile","12nmile"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"11nmile"},{"id":"S152","section":"single","number":152,"question":"某轮船速12kn，顶风顺流航行，流速2kn，风使船减速1kn，则1h后船舶对水航程为：","options":["11nmile","12nmile","13nmile","14nmile"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"11nmile"},{"id":"S153","section":"single","number":153,"question":"某轮船速12kn，顶风顺流航行，流速2kn，风使船减速1kn，则1h后船舶实际航程为：","options":["11nmile","12nmile","13nmile","14nmile"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"13nmile"},{"id":"S154","section":"single","number":154,"question":"某轮船速12kn，顶流顺风航行，流速2kn，风使船增速1kn，则1h后船舶对水航程为：","options":["10nmile","11nmile","12nmile","13nmile"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"13nmile"},{"id":"S155","section":"single","number":155,"question":"某轮船速12kn，顶流顺风航行，流速2kn，风使船增速1kn，则1h后船舶实际航程为：","options":["10nmile","11nmile","12nmile","13nmile"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"11nmile"},{"id":"S156","section":"single","number":156,"question":"航标的主要作用：I、指示航道；Ⅱ、供船舶定位；Ⅲ、标示危险区；Ⅳ、供特殊需要。","options":["I、Ⅱ","Ⅱ、Ⅲ","Ⅲ、Ⅳ","I~Ⅳ"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"I~Ⅳ"},{"id":"S157","section":"single","number":157,"question":"下列沿海航标中，哪些属于固定航标？I、灯塔；Ⅱ、灯船；Ⅲ、灯桩；Ⅳ、灯浮；Ⅴ、立标；Ⅵ、浮标。","options":["I~Ⅲ","Ⅳ~Ⅵ","I、Ⅲ、Ⅴ","Ⅱ、Ⅳ、Ⅵ"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"I、Ⅲ、Ⅴ"},{"id":"S158","section":"single","number":158,"question":"与灯桩和立标相比，灯塔所具有的特点是：I、高大坚固；Ⅱ、形状显著；Ⅲ、射程较远；Ⅳ、工作可靠；Ⅴ、位置准确。","options":["I~Ⅲ","Ⅱ~Ⅳ","Ⅲ~Ⅴ","I~Ⅴ"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"I~Ⅴ"},{"id":"S159","section":"single","number":159,"question":"在中版海图上，某灯塔的图式标注“闪4秒60米21海里(环向，笛)”，则该灯塔灯高是：","options":["4秒","60米","21海里","不能确定"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"60米"},{"id":"S160","section":"single","number":160,"question":"在中版海图上，某灯塔的图式标注“闪4秒60米21海里(环向，笛)”，则该灯塔射程是：","options":["4秒","60米","21海里","不能确定"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"21海里"},{"id":"S161","section":"single","number":161,"question":"在中版海图上，某灯塔的图式标注“闪4秒60米21海里(环向，笛)”，则该灯塔光色是：","options":["白色","红色","绿色","不能确定"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"白色"},{"id":"S162","section":"single","number":162,"question":"在中版海图上，某灯塔的图式标注“闪5秒129米14海里”，其中“闪”表示：","options":["定光","闪光","明暗光","长闪光"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"闪光"},{"id":"S163","section":"single","number":163,"question":"在中版海图上，某灯塔的图式标注“闪5秒129米14海里”，其中“5秒”表示：","options":["灯光周期","灯质","光色","一个周期中光的持续时间"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"灯光周期"},{"id":"S164","section":"single","number":164,"question":"在英版海图上，某灯塔图式旁标注“Fl.10s31m21M”，则该灯塔射程是：","options":["31米","21米","31海里","21海里"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"21海里"},{"id":"S165","section":"single","number":165,"question":"在英版海图上，某灯塔图式旁标注“Fl.10s31m21M”，则该灯塔光色是：","options":["白色","红色","绿色","不能确定"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"白色"},{"id":"S166","section":"single","number":166,"question":"北方位标的涂色为：","options":["上黑下黄","上黄下黑","黑黄黑横纹","黄黑黄横纹"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"上黑下黄"},{"id":"S167","section":"single","number":167,"question":"北方位标顶标特征为：","options":["两黑色圆锥，底对底","两黑色圆锥，尖对尖","两黑色圆锥，尖端向上","两黑色圆锥，尖端向下"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"两黑色圆锥，尖端向上"},{"id":"S168","section":"single","number":168,"question":"标示疏浚区的浮标的着色为：","options":["黑色","黄色","绿色","红色"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"黄色"},{"id":"S169","section":"single","number":169,"question":"东方位标顶标特征为：","options":["两黑色圆锥，底对底","两黑色圆锥，尖对尖","两黑色圆锥，尖端向上","两黑色圆锥，尖端向下"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"两黑色圆锥，底对底"},{"id":"S170","section":"single","number":170,"question":"方位标志设立在危险物的______，其______为可航水域。","options":["同名侧，同名侧","异名侧，异名侧","同名侧，异名侧","异名侧，同名侧"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"同名侧，同名侧"},{"id":"S171","section":"single","number":171,"question":"孤立危险标的特征是：","options":["标身为黑红黑竖纹","标身为红黑红竖纹","标身为红黑红横纹","标身为黑红黑横纹"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"标身为黑红黑横纹"},{"id":"S172","section":"single","number":172,"question":"某航标顶标为两黑色圆锥，底对底，则该标为：","options":["东方位标","南方位标","西方位标","北方位标"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"东方位标"},{"id":"S173","section":"single","number":173,"question":"某航标顶标为两黑色圆锥，尖端向下，则该标为：","options":["东方位标","南方位标","西方位标","北方位标"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"南方位标"},{"id":"S174","section":"single","number":174,"question":"某航标顶标为两黑色圆锥，尖对尖，则该标为：","options":["东方位标","南方位标","西方位标","北方位标"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"西方位标"},{"id":"S175","section":"single","number":175,"question":"某航标顶标为两黑色圆锥，尖向上，则该标为：","options":["东方位标","南方位标","西方位标","北方位标"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"北方位标"},{"id":"S176","section":"single","number":176,"question":"某航标涂色为黑黄黑横纹，则该标为：","options":["北方位标","南方位标","东方位标","西方位标"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"东方位标"},{"id":"S177","section":"single","number":177,"question":"某航标涂色为黄黑黄横纹，则该标为：","options":["北方位标","南方位标","东方位标","西方位标"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"西方位标"},{"id":"S178","section":"single","number":178,"question":"某航标涂色为上黑下黄，则该标为：","options":["北方位标","南方位标","东方位标","西方位标"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"北方位标"},{"id":"S179","section":"single","number":179,"question":"某航标涂色为上黄下黑，则该标为：","options":["北方位标","南方位标","东方位标","西方位标"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"南方位标"},{"id":"S180","section":"single","number":180,"question":"南方位标顶标特征为：","options":["两黑色圆锥，底对底","两黑色圆锥，尖对尖","两黑色圆锥，尖端向上","两黑色圆锥，尖端向下"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"两黑色圆锥，尖端向下"},{"id":"S181","section":"single","number":181,"question":"推荐航道右侧标位于推荐航道的______，其______为推荐航道。","options":["左侧，左侧","右侧，右侧","左侧，右侧","右侧，左侧"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"右侧，左侧"},{"id":"S182","section":"single","number":182,"question":"推荐航道左侧标位于推荐航道的______，其______为推荐航道。","options":["左侧，左侧","右侧，右侧","左侧，右侧","右侧，左侧"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"左侧，右侧"},{"id":"S183","section":"single","number":183,"question":"下列有关方位标志的说法中，何者正确？","options":["危险物位于其同名侧","异名侧为可航水域","应将其置于异名侧通过","以上都错"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"以上都错"},{"id":"S184","section":"single","number":184,"question":"下列有关方位标志的说法中，何者正确？","options":["同名侧为可航水域","危险物位于其异名侧","应将其置于异名侧通过","以上都对"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"以上都对"},{"id":"S185","section":"single","number":185,"question":"船舶顺着航道走向驶入航道中，在本船右舷你应该发现______。","options":["左侧标","右侧标","推荐航道左侧标","推荐航道右侧标"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"右侧标"},{"id":"S186","section":"single","number":186,"question":"夜间船舶发现某浮标灯质为：ⅤQkFl(3)5s，则应将其置于______通过。","options":["北侧","东侧","南侧","西侧"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"西侧"},{"id":"S187","section":"single","number":187,"question":"夜间船舶发现某浮标灯质为：QkFl或ⅤQkFl，则应将其置于______通过。","options":["北侧","东侧","南侧","西侧"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"南侧"},{"id":"S188","section":"single","number":188,"question":"夜间船舶发现某浮标灯质为：ⅤQkFl(6)+LFl.10s，则应从其______通过。","options":["北侧","东侧","南侧","西侧"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"南侧"},{"id":"S189","section":"single","number":189,"question":"夜间船舶发现某浮标灯质为：ⅤQkFl(9)10s，则应从其______通过。","options":["北侧","东侧","南侧","西侧"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"西侧"},{"id":"S190","section":"single","number":190,"question":"右侧标设在航道的______，用于标示航道的______界限。","options":["左侧，左侧","右侧，右侧","左侧，右侧","右侧，左侧"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"右侧，右侧"},{"id":"S191","section":"single","number":191,"question":"专用标的特征是：","options":["黄色标身","黄色顶标","黄色光色","以上都是"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"黄色标身"},{"id":"S192","section":"single","number":192,"question":"左侧标设在航道的______，用于标示航道的______界限。","options":["左侧，左侧","右侧，右侧","左侧，右侧","右侧，左侧"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"左侧，左侧"},{"id":"S193","section":"single","number":193,"question":"安全水域标标身的颜色特征为：","options":["红黑红横纹","黑红黑横纹","红白相间横纹","红白相间竖纹"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"红白相间竖纹"},{"id":"S194","section":"single","number":194,"question":"安全水域标的顶标为：","options":["单个黑球","垂直两黑球","单个红球","垂直两红球"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"单个红球"},{"id":"S195","section":"single","number":195,"question":"我国沿海左侧标的顶标特征为：","options":["红色罐形","红色锥形","绿色罐形","绿色锥形"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"红色罐形"},{"id":"S196","section":"single","number":196,"question":"日本沿海右侧标的特征为：","options":["红色锥形","绿色锥形","红色罐形","绿色罐形"],"answer":"A","type":"single","typeLabel":"单选题","topic":"aids","answerText":"红色锥形"},{"id":"S197","section":"single","number":197,"question":"日本沿海左侧标的顶标特征为：","options":["红色罐形","红色锥形","绿色罐形","绿色锥形"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"绿色罐形"},{"id":"S198","section":"single","number":198,"question":"IALA浮标制度规则A区域和B区域的差别在于______。","options":["侧面标标身形状不同","侧面标顶标形状不同","侧面标标色和光色不同","以上都是"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"侧面标标色和光色不同"},{"id":"S199","section":"single","number":199,"question":"IALA浮标制度规则A区域和B区域的差别在于______。","options":["侧面标标身颜色不同","侧面标顶标颜色不同","侧面标光色不同","以上都是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"aids","answerText":"以上都是"},{"id":"S200","section":"single","number":200,"question":"IALA浮标制度规则规定，B区域右侧标的顶标特征为。","options":["红色罐形","红色锥形","绿色罐形","绿色锥形"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"红色锥形"},{"id":"S201","section":"single","number":201,"question":"IALA浮标制度规则规定，B区域左侧标的顶标特征为：","options":["红色罐形","红色锥形","绿色罐形","绿色锥形"],"answer":"C","type":"single","typeLabel":"单选题","topic":"aids","answerText":"绿色罐形"},{"id":"S202","section":"single","number":202,"question":"IALA国际海区水上助航标志制度规则中，A区域和B区域标志的区别在于______。","options":["专用标不同","侧面标不同","方位标不同","A+C"],"answer":"B","type":"single","typeLabel":"单选题","topic":"aids","answerText":"侧面标不同"},{"id":"S203","section":"single","number":203,"question":"世界时是建立在______基础上的时间系统。","options":["原子能级跃迁频率","地球公转运动","太阳周年视运动","地球自转运动"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"地球自转运动"},{"id":"S204","section":"single","number":204,"question":"原子时系统是建立在______基础上的时间系统。","options":["地球公转","地球自转","原子能级跃适频率","以上均错"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"原子能级跃适频率"},{"id":"S205","section":"single","number":205,"question":"与地球自转无关的时间是______。","options":["世界时","协调世界时","原子时","区时"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"原子时"},{"id":"S206","section":"single","number":206,"question":"东时区的区号为______，西时区的区号为______。","options":["+/-","-/+","-/-","+/+"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"-/+"},{"id":"S207","section":"single","number":207,"question":"不同测者的区时相差______。","options":["区号之差","纬差","经差","时差"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"区号之差"},{"id":"S208","section":"single","number":208,"question":"8月8日，区时ZT=0800(-8)，此刻世界时GMT=______。","options":["00h(7/8)","00h(8/8)","08h(7/8)","12h(8/8)"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"00h(8/8)"},{"id":"S209","section":"single","number":209,"question":"8月8日，区时ZT=1600(+8)，此刻世界时GMT=______。","options":["00h(9/8)","00h(8/8)","08h(7/8)","12h(8/8)"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"00h(9/8)"},{"id":"S210","section":"single","number":210,"question":"我国某轮航行在西七区，应在船时______发传真才能使国内总公司在5月12日早0800收到该传真。","options":["0800(12/5)","0900(11/5)","2300(12/5)","1700(11/5)"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"1700(11/5)"},{"id":"S211","section":"single","number":211,"question":"船舶向东航行进入相邻时区，船钟应______。","options":["拨慢20分钟","拨快20分钟","拨快1小时","拨慢1小时"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"拨快1小时"},{"id":"S212","section":"single","number":212,"question":"船舶向东航行进入相邻时区，船钟一般应______。","options":["拨快1小时","拨慢1小时","不拨","指示世界时"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"拨快1小时"},{"id":"S213","section":"single","number":213,"question":"船舶向西航行进入相邻时区，船钟一般应______。","options":["拨快1小时","拨慢1小时","不拨","指示世界时"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"拨慢1小时"},{"id":"S214","section":"single","number":214,"question":"船舶由东十二时区进入西十二时区船钟应______。","options":["拨快1小时","拨慢1小时","不拨","指示世界时"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"不拨"},{"id":"S215","section":"single","number":215,"question":"船舶由西十二时区进入东十二时区船钟应______。","options":["拨快1小时","拨慢1小时","不拨","指示世界时"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"不拨"},{"id":"S216","section":"single","number":216,"question":"日界线原则上是______，考虑到行政区域有若干曲折。","options":["0º经线","时区边界线","180º经线","时区中线"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"180º经线"},{"id":"S217","section":"single","number":217,"question":"船舶由西向东过日界线，船钟应______。","options":["不拨","拨快1小时","拨慢1小时","拨至和世界时一致"],"answer":"A","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"不拨"},{"id":"S218","section":"single","number":218,"question":"三副晚上10点拨钟(东行过1个时区)一次拨1小时，每个驾驶员少值20分钟，则三副与二副交接班的时间为______。","options":["1140","1120","0020","0040"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"0040"},{"id":"S219","section":"single","number":219,"question":"关于国际日期变更线说法错误的是______。","options":["东十二区和西十二区的时区中线称为国际日期变更线","国际日期变更线是指180°经线，简称日界线","日界线是一条以180°经线为为主线的折线","180°经线的西侧为西十二区，东侧为东十二区"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"180°经线的西侧为西十二区，东侧为东十二区"},{"id":"S220","section":"single","number":220,"question":"海上的常用距离单位是。","options":["千米","光年","英尺","海里"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"海里"},{"id":"S221","section":"single","number":221,"question":"海上速度单位是。","options":["公里/小时","米/秒","节","英里/小时"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"节"},{"id":"S222","section":"single","number":222,"question":"1海里长度通常取值是。","options":["1000米","1500米","1852米","2000米"],"answer":"C","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"1852米"},{"id":"S223","section":"single","number":223,"question":"国际上采用区时制将全球分为______个时区。","options":["12个","18个","20个","25个"],"answer":"D","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"25个"},{"id":"S224","section":"single","number":224,"question":"北京所处的时区是。","options":["东六区","东八区","西六区","西八区"],"answer":"B","type":"single","typeLabel":"单选题","topic":"navigation","answerText":"东八区"},{"id":"S225","section":"single","number":225,"question":"航海用雷达可以测量出(水面以上)目标的。","options":["方位","距离","性质","A+B"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"A+B"},{"id":"S226","section":"single","number":226,"question":"保护存储单元PSU就是“黑匣子”，一般安装在船舶顶甲板上，外部显橙色，用于永久地备份DCU传送的船舶数据。","options":["红色","橙色","绿色","颜色不限"],"answer":"B","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"橙色"},{"id":"S227","section":"single","number":227,"question":"利用对景图辨认山形时。","options":["从所标的方位和距离上看去，实际山形与对景图很相似","从不同距离上看去，实际山形与对景图基本不变，但山的大小有变化","从不同方位上看去，实际山形与对景图可能变化很大","以上都对"],"answer":"A","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"从所标的方位和距离上看去，实际山形与对景图很相似"},{"id":"S228","section":"single","number":228,"question":"在大比例海图上山形等高线。","options":["愈密表示山行愈平坦","愈疏表示山形愈陡峭","疏密与山形的陡峭平坦无关系","愈密表示山形愈陡峭"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"愈密表示山形愈陡峭"},{"id":"S229","section":"single","number":229,"question":"夜间用灯塔进行方位定位时，应先测。","options":["灯光强的灯塔","距离近的灯塔","闪光周期短的灯塔","闪光周期长的灯塔"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"闪光周期长的灯塔"},{"id":"S230","section":"single","number":230,"question":"在下列定位方法中，一般最准确的方法是。","options":["两物标方位定位","单物标方位距离定位","三物标方位定位","两物标距离定位"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"两物标距离定位"},{"id":"S231","section":"single","number":231,"question":"单物标方位距离定位的优点是。","options":["两条位置线的交角为90°","作图简单","只需一个物标","A+B+C"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"A+B+C"},{"id":"S232","section":"single","number":232,"question":"陆标定位时，有远近不等的数个物标分布在船周围，我们在选取时。","options":["应远近搭配选用","应选用离船远些的物标","应选用离船近些的物标，且夹角适当","应考虑夹角适当，不必考虑物标的远近"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"应选用离船近些的物标，且夹角适当"},{"id":"S233","section":"single","number":233,"question":"海图作业过程中，下列______应记入航海日志。","options":["避让船舶的过程","交接班时间","船长上驾驶台的时间","重要船位的原始观测数据"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"重要船位的原始观测数据"},{"id":"S234","section":"single","number":234,"question":"海图作业规则规定，某航次的海图作业必须保留到______方可擦去。","options":["船舶抵达目的港时","本航次结束时","海事调查和处理结束时","B或C"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"B或C"},{"id":"S235","section":"single","number":235,"question":"______应对海图作业全面负责。","options":["值班驾驶员","大副","船长","二副"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"船长"},{"id":"S236","section":"single","number":236,"question":"航迹推算一般应在______立即开始。","options":["船舶驶离码头后","从锚地起锚航行时","在驶离港口定速航行时","出引航水域定速并测得船位后"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"出引航水域定速并测得船位后"},{"id":"S237","section":"single","number":237,"question":"推算船位的起始点______。","options":["通常采用标准船位","可根据当时定位条件确定","必须是准确的船位","以上都对"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"必须是准确的船位"},{"id":"S238","section":"single","number":238,"question":"在海图作业中，应以分数形式标出观测或推算船位的______。","options":["时间和计程仪读数","经度和纬度","观测人姓名和位置","航向和航程"],"answer":"A","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"时间和计程仪读数"},{"id":"S239","section":"single","number":239,"question":"定位后应在航海日志上填写______。","options":["观测船位的经、纬度；","观测的原始数据及有关改正量；","改正误差后的观测数据；","位移差或船位差"],"answer":"B","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"观测的原始数据及有关改正量；"},{"id":"S240","section":"single","number":240,"question":"船舶在航行中测到的风是______，它的方向是指它的______。","options":["真风/来向","视风/来向","真风/去向","视风/去向"],"answer":"B","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"视风/来向"},{"id":"S241","section":"single","number":241,"question":"确定风压差正负的方法是：","options":["东风为正，西风为负","东风为负，西风为正","左舷受风为正，右舷受风为负","左舷受风为负，右舷受风为正"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"左舷受风为正，右舷受风为负"},{"id":"S242","section":"single","number":242,"question":"在大比例海图上山形等高线______。","options":["愈密表示山形愈平坦","愈疏表示山形愈陡峭","疏密与山形的陡峭平坦无关系","愈密表示山形愈陡峭"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"愈密表示山形愈陡峭"},{"id":"S243","section":"single","number":243,"question":"航海上常用下列哪种方法测定物标的方位？","options":["利用罗经测定方位","利用雷达测定方位","利用六分仪测定方位","A+B"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"A+B"},{"id":"S244","section":"single","number":244,"question":"陆标定位时，有远近不等的数个物标分布在船周围，我们在选取时______。","options":["应远近搭配选用","应选用离船远些的物标","应选用离船近些的物标，且夹角适当","应考虑夹角适当，不必考虑物标的远近"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"应选用离船近些的物标，且夹角适当"},{"id":"S245","section":"single","number":245,"question":"陆标定位中，以下物标应首先选用的是：","options":["灯塔","灯浮","岬角","山峰"],"answer":"A","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"灯塔"},{"id":"S246","section":"single","number":246,"question":"陆标定位中，以下物标应首先选用的是：","options":["孤立小岛","灯浮","平坦小岛","山峰"],"answer":"A","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"孤立小岛"},{"id":"S247","section":"single","number":247,"question":"关于二方位定位，以下说法正确的是：","options":["定位简单、直观，且易判定船位的正确性","定位复杂、繁琐，但易判定船位的正确性","定位简单、直观，但不易判定船位的正确性","定位复杂、繁琐，且不易判定船位的正确性"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"定位简单、直观，但不易判定船位的正确性"},{"id":"S248","section":"single","number":248,"question":"方位定位时，下列哪项不是物标选择时应考虑的因素？","options":["物标离船的远近","物标是否孤立、显著","物标的位置是否准确","物标附近有物危险物"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"物标的位置是否准确"},{"id":"S249","section":"single","number":249,"question":"两方位定位时，需要将罗方位换算成真方位之后才能在海图上进行定位，关于方位线的绘画下列说法正确的是：","options":["以船位为基准，按TB±180º的方向画出","以船位为基准，按TB的方向画出","以物标为基准，按TB±180º的方向画出","以物标为基准，按TB的方向画出"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"以物标为基准，按TB±180º的方向画出"},{"id":"S250","section":"single","number":250,"question":"单物标方位距离定位的优点是：","options":["两条位置线的交角为90º","作图简单","只需一个物标","A+B+C"],"answer":"D","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"A+B+C"},{"id":"S251","section":"single","number":251,"question":"单物标方位距离定位，为了提高定位精度，在物标选取上应注意______。","options":["选取正横附近物标进行观测","选取首尾线附近物标进行观测","选取较近物标进行观测","选取孤立物标进行观测"],"answer":"C","type":"single","typeLabel":"单选题","topic":"chartwork","answerText":"选取较近物标进行观测"},{"id":"S252","section":"single","number":252,"question":"船舶狭水道航行，沿岸有系泊他船时，应（）航行以（）。","options":["适当加速；减轻船间效应影响","适当降速；减轻船间效应影响","适当加速；保持足够舵效","适当降速；减少船间作用时间"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"适当降速；减轻船间效应影响"},{"id":"S253","section":"single","number":253,"question":"螺旋桨的进程是指。","options":["螺旋桨在水中转动一周实际前进的距离","螺旋桨在固体中转动一周理论上前进的距离","螺旋桨在固体中转动一秒钟理论上前进的距离","螺旋桨在水中转动一秒钟实际前进的距离"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"螺旋桨在水中转动一周实际前进的距离"},{"id":"S254","section":"single","number":254,"question":"锚泊中的船舶突遇强风袭击发现走锚，最佳的应急措施是。","options":["立即抛下另一只锚并使之受力","松锚链以增加锚抓力","弃锚，开动主机顶风滞航","备车，起锚另选择锚地"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"立即抛下另一只锚并使之受力"},{"id":"S255","section":"single","number":255,"question":"单绑的含义是指。","options":["首尾各留一根缆绳","船首仅留一根缆绳","船尾仅留一根缆绳","解去离泊操纵时不必要的缆绳"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"首尾各留一根缆绳"},{"id":"S256","section":"single","number":256,"question":"一般船舶的靠泊操纵要领是。","options":["控制抵泊余速","选好横距","调整好靠拢角","以上全是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"以上全是"},{"id":"S257","section":"single","number":257,"question":"操舵者通过操舵可以使船舶其航向，达到控制船舶方向的目的。","options":["保持","改变","保持或改变","调整"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"保持或改变"},{"id":"S258","section":"single","number":258,"question":"船舶操纵设备通常包括Ⅰ、船舶主机；Ⅱ、锚设备；Ⅲ、舵设备；Ⅳ、系泊设备；Ⅴ、吊杆。","options":["Ⅰ~Ⅴ","ⅡⅢⅣ","Ⅰ~Ⅳ","Ⅱ~Ⅴ"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"ⅡⅢⅣ"},{"id":"S259","section":"single","number":259,"question":"当船舶由深水区进入浅水区时，船舶所采取的安全航速应该。","options":["保持不变","调高些","视情况而定","调低些"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"调低些"},{"id":"S260","section":"single","number":260,"question":"船舶航行中发生火灾，根据火灾发生的位置操纵船舶，应按______适当地操纵船舶，使火源处于______。","options":["相对风速；上风","相对风速；下风","相对风向；下风","相对风向；上风"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"相对风向；下风"},{"id":"S261","section":"single","number":261,"question":"船舶由深水进入浅水区，发生的现象下述哪项正确？","options":["船速下降、航向稳定性提高","船速下降、航向稳定性下降","船速提高、航向稳定性提高","船速提高、航向稳定性下降"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"船速下降、航向稳定性下降"},{"id":"S262","section":"single","number":262,"question":"当船舶发生火灾时，由———担任总指挥。","options":["大副","船长","轮机长","大管轮"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"船长"},{"id":"S263","section":"single","number":263,"question":"当机舱发生火灾使，由———担任现场指挥。","options":["大副","船长","轮机长","大管轮"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"轮机长"},{"id":"S264","section":"single","number":264,"question":"发现火情的人员应立即。","options":["报警并迅速采取措施","立即自行灭火","先想办法灭火再报警","迅速撤离危险区，并向船长报告"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"报警并迅速采取措施"},{"id":"S265","section":"single","number":265,"question":"当船舶发生海难，已无法挽救的情况下，为了船员和旅客的生命安全，发布弃船命令是：","options":["船长","大副","政委","轮机长"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"船长"},{"id":"S266","section":"single","number":266,"question":"听到求生信号后，除值班人员外，全体船员应穿妥救生衣：","options":["立即就近登上艇筏","携带指定用品到艇甲板集合","立即跳海求生","迅速逃离本船"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"携带指定用品到艇甲板集合"},{"id":"S267","section":"single","number":267,"question":"弃船信号发出后，全体船员的个人行动是：","options":["多穿衣服","少穿衣服","只穿救生衣","拿贵重物品"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"多穿衣服"},{"id":"S268","section":"single","number":268,"question":"在海上求生时何种物品最为重要：","options":["食物","淡水","糖果","衣服"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"淡水"},{"id":"S269","section":"single","number":269,"question":"营运中船破损进水后，最有效的紧急措施是。","options":["卸货减载","压水扶正","调整货物","排水堵漏"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"排水堵漏"},{"id":"S270","section":"single","number":270,"question":"高速船安装球鼻艏的目的是减少。","options":["形状阻力","兴波阻力","摩擦阻力","剩余阻力"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"兴波阻力"},{"id":"S271","section":"single","number":271,"question":"弃船时，船长应采取一切措施______。","options":["首先组织高级船员离船，然后组织普通船员离船","首先组织旅客安全离船，然后安排船员离船","船长应最后离船","B、C正确"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"B、C正确"},{"id":"S272","section":"single","number":272,"question":"不可抢滩的海底底质是：","options":["泥底","礁石底","软泥底","沙底"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"礁石底"},{"id":"S273","section":"single","number":273,"question":"当你驾驶的机动船对两船相遇局面难以断定时，你最好是。","options":["减速","停船","把自己当作让路船","把自己当作直航船"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"把自己当作让路船"},{"id":"S274","section":"single","number":274,"question":"让路船的行动是。","options":["给本船右舷的船让路","避免横越他船前方","避免向左转向","应尽可能及早采取大幅度行动，宽裕地让清他船"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"应尽可能及早采取大幅度行动，宽裕地让清他船"},{"id":"S275","section":"single","number":275,"question":"以下属于《避碰规则》规定的船舶。","options":["飞离水面的水上飞机","我国的非机动船","水下潜行的潜水艇","划桨船"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"我国的非机动船"},{"id":"S276","section":"single","number":276,"question":"白天能见度不良时，船舶应。","options":["显示规定的号灯或号型","显示规定号灯和号型","只显示规定的号型","显示规定的号型，也可显示规定的号灯"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"显示规定的号型，也可显示规定的号灯"},{"id":"S277","section":"single","number":277,"question":"下列说法哪个正确？","options":["锚泊船的了望可以比在航船的了望要求低些","锚泊船只要保持定时的了望即可","锚泊船应与在航船一样保持不间断的了望","船舶不是在航道、狭水道或其他船舶密集区域锚泊时，可以不保持了望"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"锚泊船应与在航船一样保持不间断的了望"},{"id":"S278","section":"single","number":278,"question":"下列哪些是二副的基本职责______。Ⅰ、负责航海图书资料、航行通告和警告的管理、改正和请领；Ⅱ、停泊时，主持安排驾驶员值班表报大副批准后执行；Ⅲ、管理并负责各种航海仪器、气象仪表的正确使用和养护；Ⅳ、进出港口、靠离码头、移泊时在船尾指挥。","options":["Ⅰ~Ⅲ","Ⅱ~Ⅳ","Ⅰ~Ⅳ","Ⅰ、Ⅱ、Ⅳ"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ~Ⅳ"},{"id":"S279","section":"single","number":279,"question":"有关二副的基本职责下列哪些是正确的______。Ⅰ、主管航海仪器和航海图书资料；Ⅱ、协助船长做好航次计划；Ⅲ、主管货物装卸；Ⅳ、开航前备妥需用的航海图书资料。","options":["Ⅰ~Ⅳ","Ⅰ、Ⅱ、Ⅳ","Ⅰ~Ⅲ","Ⅱ~Ⅳ"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ、Ⅱ、Ⅳ"},{"id":"S280","section":"single","number":280,"question":"有关二副的基本职责下列哪项不正确______。","options":["主管货物装卸","主管航海仪器和航海图书资料","协助船长做好航次计划","开航前备妥需用的航海图书资料"],"answer":"A","type":"single","typeLabel":"单选题","topic":"crew","answerText":"主管货物装卸"},{"id":"S281","section":"single","number":281,"question":"下列就二副的基本职责的叙述不正确的是。","options":["主管驾驶台仪器的管用养修","负责张贴驾驶轮机联系制度和驾驶台规则","保证国旗和所有求救信号充足有效","管理天文钟和船钟，负责航行中跨时区拨钟"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"保证国旗和所有求救信号充足有效"},{"id":"S282","section":"single","number":282,"question":"下列有关二副管理航海图书资料职责的叙述哪项不准确______。","options":["有关作为海事证明的海图应交由船长妥善保管备查","管理各种航海仪器技术说明书和图纸","收到的临时航行警告装订后保存1年","得到新航海通告后，应首先改正小比例尺海图"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"得到新航海通告后，应首先改正小比例尺海图"},{"id":"S283","section":"single","number":283,"question":"开航前二副应做好下列哪些准备工作______。Ⅰ、备妥所需的国旗、海图和资料；Ⅱ、画好航线，标出航向；Ⅲ、及时启动陀螺罗经，助航仪器航前检试；Ⅳ、协助三副检查救生设备和器材。","options":["Ⅰ~Ⅳ","Ⅰ~Ⅲ","Ⅱ~Ⅳ","Ⅰ、Ⅱ、Ⅳ"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ~Ⅲ"},{"id":"S284","section":"single","number":284,"question":"船舶开航前二副应。","options":["对船舶缺陷的处理符合港口当局的要求","提前检测航海仪器和声光系统","将开航准备情况向船长报告","ABC都对"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"ABC都对"},{"id":"S285","section":"single","number":285,"question":"下列有关二副管理航海图书资料职责的叙述不准确的是。","options":["有关作为海事证明的海图应交由船长妥善保管备查","管理各种航海仪器技术说明书和图纸","收到的临时航行警告装订后保存1年","得到新航海通告后，应首先改正大比例尺海图"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"得到新航海通告后，应首先改正大比例尺海图"},{"id":"S286","section":"single","number":286,"question":"二副得到新的航海通告后应首先改正的是。","options":["本航次使用的海图","总图","大比例尺海图","ABC都是"],"answer":"A","type":"single","typeLabel":"单选题","topic":"crew","answerText":"本航次使用的海图"},{"id":"S287","section":"single","number":287,"question":"二副在航次结束后，应经同意方可擦去海图作业，需作为海事证明的海图作业，应交妥善保管备查。","options":["船长；大副","船长；船长","大副；二副","船长；二副"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"船长；船长"},{"id":"S288","section":"single","number":288,"question":"航行中船舶发生______时，二副应立即到驾驶台接替值班驾驶员的工作。","options":["失火","人落水","船体进水","A，B，C都是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"A，B，C都是"},{"id":"S289","section":"single","number":289,"question":"根据职务规则，三副的基本职责包括。","options":["按船长指示管理货物装卸","主管救生消防设备","AB都对","AB都错"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"主管救生消防设备"},{"id":"S290","section":"single","number":290,"question":"下列说法哪个正确？","options":["锚泊船的了望可以比在航船的了望要求低些","锚泊船只要保持定时的了望即可","锚泊船应与在航船一样保持不间断的了望","船舶不是在航道、狭水道或其他船舶密集区域锚泊时，可以不保持了望"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"锚泊船应与在航船一样保持不间断的了望"},{"id":"S291","section":"single","number":291,"question":"在能见度不良的水域中，判断碰撞危险最有效的方法是：","options":["利用AⅠS获得他船的航行信息","根据他船鸣放的雾号的种类和声音大小","雷达标绘法","利用ⅤHF联系他船"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"利用ⅤHF联系他船"},{"id":"S292","section":"single","number":292,"question":"当你驾驶的机动船对两船相遇局面难以断定时，你最好是。","options":["减速","停船","把自己当作让路船","把自己当作直航船"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"把自己当作让路船"},{"id":"S293","section":"single","number":293,"question":"让路船的行动是：","options":["给本船右舷的船让路","避免横越他船前方","避免向左转向","应尽可能及早采取大幅度行动，宽裕地让清他船"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"应尽可能及早采取大幅度行动，宽裕地让清他船"},{"id":"S294","section":"single","number":294,"question":"保持安全值班的目的包括：Ⅰ、避免船舶发生碰撞事故Ⅱ、避免船舶发生火灾Ⅲ、避免船舶污染环境。","options":["Ⅰ","Ⅱ、Ⅲ","Ⅰ、Ⅱ、Ⅲ","Ⅰ、Ⅲ"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ、Ⅱ、Ⅲ"},{"id":"S295","section":"single","number":295,"question":"负责航行值班的驾驶员的职责包括：Ⅰ、熟悉所装备的电子助航仪器的使用方法，包括其性能的局限性Ⅱ、最有效地使用船上的一切可用的助航仪器Ⅲ、注意在适当的时候使用回声测深仪。","options":["Ⅰ","Ⅰ、Ⅱ","Ⅰ、Ⅲ","Ⅰ、Ⅱ、Ⅲ"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ、Ⅱ、Ⅲ"},{"id":"S296","section":"single","number":296,"question":"在能见度不良的水域中航行，负责航行值班的驾驶员应：Ⅰ、开启航行灯Ⅱ、开启和正确使用雷达Ⅲ、将本班所有人员安排到船的前部。","options":["Ⅰ","Ⅰ、Ⅱ","Ⅰ、Ⅱ、Ⅲ","Ⅲ"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"Ⅰ、Ⅱ、Ⅲ"},{"id":"S297","section":"single","number":297,"question":"以下______属于《避碰规则》规定的船舶。","options":["飞离水面的水上飞机","我国的非机动船","水下潜行的潜水艇","划桨船"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"我国的非机动船"},{"id":"S298","section":"single","number":298,"question":"白天能见度不良时，船舶应______。","options":["显示规定的号灯或号型","显示规定号灯和号型","只显示规定的号型","显示规定的号型，也可显示规定的号灯"],"answer":"D","type":"single","typeLabel":"单选题","topic":"crew","answerText":"显示规定的号型，也可显示规定的号灯"},{"id":"S299","section":"single","number":299,"question":"国际海上人命安全公约是。","options":["MARPOL","ISM","SOLAS","STCW"],"answer":"C","type":"single","typeLabel":"单选题","topic":"crew","answerText":"SOLAS"},{"id":"S300","section":"single","number":300,"question":"甲板部(驾驶部)的主要分工职责不包括。","options":["负责船舶营运、船舶驾驶和船舶操纵","负责全部人员的伙食、卧具、公共场所卫生、来客招待，主管船舶财务","主管救生、消防、堵漏工作及其设备器材的管理和维护","负责船体保养"],"answer":"B","type":"single","typeLabel":"单选题","topic":"crew","answerText":"负责全部人员的伙食、卧具、公共场所卫生、来客招待，主管船舶财务"},{"id":"S301","section":"single","number":301,"question":"号灯和号型可用来表示：","options":["船舶的大小","船舶的种类","船舶的动态","以上均正确"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"以上均正确"},{"id":"S302","section":"single","number":302,"question":"白天能见度不良时，船舶应：","options":["只显示规定的号型","显示规定的号灯或号型","显示规定的号型，也可显示规定的号灯","显示规定的号灯和号型"],"answer":"C","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"显示规定的号型，也可显示规定的号灯"},{"id":"S303","section":"single","number":303,"question":"号灯应在下列时间内显示：","options":["从日没到日出","在任何情况下","A+B","A、B均不正确"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"从日没到日出"},{"id":"S304","section":"single","number":304,"question":"号灯的显示时间应包括：","options":["能见度不良的白天","从日没到日出","其它认为有必要的情况下","A+B+C"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"A+B+C"},{"id":"S305","section":"single","number":305,"question":"有关号灯和号型的规定，应在______时均应遵守。","options":["能见度不良","任何能见度","各种天气条件下","能见度良好"],"answer":"B","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"任何能见度"},{"id":"S306","section":"single","number":306,"question":"发出追越声号，表示追越船：","options":["企图采取行动","正在采取行动","已采取行动","以上都不对"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"企图采取行动"},{"id":"S307","section":"single","number":307,"question":"互见中相互驶近的船舶，无法了解对方的意图时，应鸣放的声号至少是：","options":["5短声","4短声","3短声","2短声"],"answer":"A","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"5短声"},{"id":"S308","section":"single","number":308,"question":"正规瞭望的最基本手段是：","options":["视觉","听觉","雷达","A、B、C都是"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"A、B、C都是"},{"id":"S309","section":"single","number":309,"question":"下列哪些船舶应保持正规的瞭望？","options":["在航船舶","锚泊船","搁浅船","以上均应保持正规了望"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"以上均应保持正规了望"},{"id":"S310","section":"single","number":310,"question":"下列哪些船舶应保持正规的瞭望？","options":["将要离码头的船舶","失控船","操限船","以上均应保持正规了望"],"answer":"D","type":"single","typeLabel":"单选题","topic":"seamanship","answerText":"以上均应保持正规了望"},{"id":"T1","section":"truefalse","number":1,"question":"油船中的VLCC是载重量在20万到30万吨之间的船舶。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T2","section":"truefalse","number":2,"question":"载重线标志中的T表示热带载重线。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T3","section":"truefalse","number":3,"question":"艏横缆的作用是防止岸上的吹开风把船舶吹离码头。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T4","section":"truefalse","number":4,"question":"巴拿马型油船是载重量在6万到8万吨之间的船舶。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T5","section":"truefalse","number":5,"question":"载重线标志中的S表示夏季载重线。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T6","section":"truefalse","number":6,"question":"灵便型油船载重量在1-5万吨之间。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T7","section":"truefalse","number":7,"question":"为满足防污染要求，油船多采用双层船壳，设有专用压载舱。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T8","section":"truefalse","number":8,"question":"液化化学气船也就是LNG船。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T9","section":"truefalse","number":9,"question":"按照SOLAS公约，载客超过10人的船舶被视为客船。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T10","section":"truefalse","number":10,"question":"船舶最大尺度是船舶停靠码头，过桥梁，狭窄航道所使用的尺度。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T11","section":"truefalse","number":11,"question":"空船排水量是变量，其值可从船舶资料中查取。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T12","section":"truefalse","number":12,"question":"中国船级社的缩写是CCS。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T13","section":"truefalse","number":13,"question":"船舶水尺有公制和英制两种表示方法。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T14","section":"truefalse","number":14,"question":"船舶水尺使用公制时，每个数字高10厘米。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T15","section":"truefalse","number":15,"question":"球鼻首标志勘画于船首左右两处。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T16","section":"truefalse","number":16,"question":"船舶根据航行区域分为国际航行船舶和国内航行船舶。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T17","section":"truefalse","number":17,"question":"国内航行船舶的航行区域分为远海航区、近海航区、沿海航区、遮蔽航区。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T18","section":"truefalse","number":18,"question":"干货品种很多，主要可归纳为5种，即件杂货、散货、集装箱货、重大件货及滚装货。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T19","section":"truefalse","number":19,"question":"驾驶台在尾部，机舱也是尾部的船舶称为尾机型船。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T20","section":"truefalse","number":20,"question":"集装箱船舶其运货能力主要以吨位计算，或以装载的标准集装箱数表示。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T21","section":"truefalse","number":21,"question":"集装箱船舶集装箱的装卸主要依靠船舶自身的装卸设备。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T22","section":"truefalse","number":22,"question":"载重量为30万吨以上的油船称为巨型油轮。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T23","section":"truefalse","number":23,"question":"油船为满足防污的要求，多采用双层船壳，设有专用的压载舱。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T24","section":"truefalse","number":24,"question":"根据SOLAS公约规定，凡载客超过15人的船舶均视为客船。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T25","section":"truefalse","number":25,"question":"国内航行船舶的对于载重线标志的勘画要求高于国际航行船舶。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T26","section":"truefalse","number":26,"question":"磁北偏在真北的东面，称磁差偏东。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T27","section":"truefalse","number":27,"question":"方位标志中的北方位标是在告诫船舶从方位标的北面经过是安全的。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T28","section":"truefalse","number":28,"question":"方位标志中的西方位标是在告诫船舶从方位标的北面经过是安全的。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T29","section":"truefalse","number":29,"question":"方位标志包括东南西北四个方位标。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T30","section":"truefalse","number":30,"question":"船舶尺度主要分为船型尺度、登记尺度和船舶最大尺度三种。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T31","section":"truefalse","number":31,"question":"我国北斗导航系统，英文缩写是BDS。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T32","section":"truefalse","number":32,"question":"北斗系统由空间段、地面段和用户段三部分组成。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T33","section":"truefalse","number":33,"question":"中英版灯高的起算面都是从平均大潮高潮面开始。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T34","section":"truefalse","number":34,"question":"在海图上，等高线越密集代表山形越平坦。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T35","section":"truefalse","number":35,"question":"中版资料中危险沉船和非危险沉船是以20米水深为界区分的。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T36","section":"truefalse","number":36,"question":"英版资料中危险沉船和非危险沉船是以20米水深为界区分的。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T37","section":"truefalse","number":37,"question":"英版资料中危险沉船和非危险沉船是以28米水深为界区分的。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T38","section":"truefalse","number":38,"question":"1英尺的尺度是0.3048米。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T39","section":"truefalse","number":39,"question":"所有船沉船对于船舶航行都是危险的。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T40","section":"truefalse","number":40,"question":"海图、图书出版后上面的资料信息是不会发生变化的，可以完全的相信使用。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T41","section":"truefalse","number":41,"question":"用于海图、图书改正的资料是《航海通告》。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T42","section":"truefalse","number":42,"question":"海图的比例尺越大资料越简单、误差越大。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T43","section":"truefalse","number":43,"question":"利用罗经在同一时刻分别观测2个或2个以上陆标的方位而确定船位的方法称为方位定位。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T44","section":"truefalse","number":44,"question":"一般航次计划由二副根据船长的指示完成初步的航线设计和文件后，经船长审核批准确认实施。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T45","section":"truefalse","number":45,"question":"距离定位有两距离定位和三距离定位。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T46","section":"truefalse","number":46,"question":"方位定位有两方位定位和三方位定位。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T47","section":"truefalse","number":47,"question":"操纵信号中一短声表示船舶正向右转向。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T48","section":"truefalse","number":48,"question":"人员落水时，驾驶员应向落水者一舷操舵。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T49","section":"truefalse","number":49,"question":"操纵信号中二短声表示船舶正向左转向。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T50","section":"truefalse","number":50,"question":"三副主管救生，消防设备。航行值班时间为0800-1200，2000-2400。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T51","section":"truefalse","number":51,"question":"水手长在轮机长领导下，组织木匠和水手开展工作。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T52","section":"truefalse","number":52,"question":"高级船员包括水手长。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T53","section":"truefalse","number":53,"question":"舷灯是指左舷的绿灯和右舷的红灯。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T54","section":"truefalse","number":54,"question":"目前船上航行值班，一般实行4h值班，8h休息制度。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T55","section":"truefalse","number":55,"question":"航行值班是保证船舶航行安全的核心部分。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T56","section":"truefalse","number":56,"question":"接班的高级船员一般提前15min到驾驶台准备接班。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T57","section":"truefalse","number":57,"question":"每一船舶任何时候都应以安全航速航行。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T58","section":"truefalse","number":58,"question":"安全航速指的是以较低的速度航行。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T59","section":"truefalse","number":59,"question":"船员是指包括船长在内的船上一切任职人员。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T60","section":"truefalse","number":60,"question":"船长是船舶的最高领导，负责管理和指挥船舶。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T61","section":"truefalse","number":61,"question":"大副是甲板部的部门长，是船长的第一助手。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T62","section":"truefalse","number":62,"question":"轮机长是轮机部的部门长。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T63","section":"truefalse","number":63,"question":"大副负责编制船舶货物的配载计划。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T64","section":"truefalse","number":64,"question":"二副负责船舶的救生和消防设备。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T65","section":"truefalse","number":65,"question":"三副负责船舶的救生和消防设备。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T66","section":"truefalse","number":66,"question":"驾驶台仪器设备主要由大副负责。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T67","section":"truefalse","number":67,"question":"三副航行值班时间是0800-1200和2000-2400。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T68","section":"truefalse","number":68,"question":"二副航行值班时间是0800-1200和2000-2400。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"},{"id":"T69","section":"truefalse","number":69,"question":"二副航行值班时间是0000-0400和1200-1600。","options":["正确","错误"],"answer":"A","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"正确"},{"id":"T70","section":"truefalse","number":70,"question":"大副航行值班时间是0800-1200和2000-2400。","options":["正确","错误"],"answer":"B","type":"judge","typeLabel":"判断题","topic":"judge","answerText":"错误"}];
+(() => {
+  'use strict';
+
+  const TOTAL = QUESTIONS.length;
+  const BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  QUESTIONS.forEach(q => { q.answerIndex = 'ABCD'.indexOf(q.answer); });
+  const KEY = 'haishi-quiz-v1';
+
+  const TOPICS = {
+    ship:      { name:'船舶构造与设备',   icon:'anchor',       tint:'blue'   },
+    marks:     { name:'船舶尺度与标志',   icon:'flag',         tint:'teal'   },
+    navigation:{ name:'航海学基础',       icon:'compass',      tint:'indigo' },
+    aids:      { name:'航标与海图',       icon:'map',          tint:'amber'  },
+    chartwork: { name:'海图作业与定位',   icon:'target',       tint:'cyan'   },
+    seamanship:{ name:'操纵、避碰与应急', icon:'waves',        tint:'coral'  },
+    crew:      { name:'船员职责与值班',   icon:'users',        tint:'violet' },
+    judge:     { name:'判断题专项',       icon:'check-square', tint:'green'  }
+  };
+  const TOPIC_ORDER = ['ship','marks','navigation','aids','chartwork','seamanship','crew','judge'];
+  const SECTIONS = [
+    { key:'single',      label:'单选题', desc:'船舶、航海、避碰综合', icon:'list',         tint:'blue'  },
+    { key:'truefalse',   label:'判断题', desc:'快速巩固核心概念',     icon:'check-square', tint:'green' }
+  ];
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+  const shuffle = arr => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const sample = (arr, n) => shuffle(arr).slice(0, Math.max(0, Math.min(n, arr.length)));
+
+  function freshState() {
+    return {
+      v: 1,
+      rec: {},
+      fav: {},
+      daily: { date: '', count: 0, correct: 0 },
+      stats: { streak: 0, lastDay: '', bestExam: 0 },
+      settings: { autoNext: false, vibrate: true, goal: 30 },
+      history: [],
+      exam: null
+    };
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return freshState();
+      const d = JSON.parse(raw);
+      const s = freshState();
+      if (d.rec && typeof d.rec === 'object') s.rec = d.rec;
+      if (d.fav && typeof d.fav === 'object') s.fav = d.fav;
+      if (d.daily && typeof d.daily === 'object') s.daily = Object.assign(s.daily, d.daily);
+      if (d.stats && typeof d.stats === 'object') s.stats = Object.assign(s.stats, d.stats);
+      if (d.settings && typeof d.settings === 'object') s.settings = Object.assign(s.settings, d.settings);
+      if (Array.isArray(d.history)) s.history = d.history.slice(0, 30);
+      if (d.exam && typeof d.exam === 'object') s.exam = d.exam;
+      return s;
+    } catch (e) {
+      return freshState();
+    }
+  }
+  let state = loadState();
+  let currentView = 'home';
+  let session = null;
+  let result = null;
+  let examCount = 50;
+  let examTick = null;
+  let autoNextTimer = null;
+  let toastTimer = null;
+  let dialogCallback = null;
+  let finishingExam = false;
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function dateKey(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function yesterdayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dateKey(d);
+  }
+  function ensureDaily() {
+    const today = dateKey();
+    if (!state.daily || state.daily.date !== today) {
+      state.daily = { date: today, count: 0, correct: 0 };
+    }
+  }
+  function currentStreak() {
+    const today = dateKey();
+    return (state.stats.lastDay === today || state.stats.lastDay === yesterdayKey()) ? (state.stats.streak || 0) : 0;
+  }
+  function getStats() {
+    let seen = 0, attempts = 0, right = 0;
+    Object.values(state.rec).forEach(r => {
+      if (!r || !r.seen) return;
+      seen++;
+      attempts += r.seen || 0;
+      right += r.right || 0;
+    });
+    return { seen, attempts, right, accuracy: attempts ? Math.round(right / attempts * 100) : 0 };
+  }
+  function progressFor(list) {
+    const seen = list.filter(q => state.rec[q.id] && state.rec[q.id].seen).length;
+    return { seen, total: list.length, pct: list.length ? Math.round(seen / list.length * 100) : 0 };
+  }
+  function wrongIds() {
+    return QUESTIONS.filter(q => state.rec[q.id] && state.rec[q.id].wrong)
+      .sort((a, b) => (state.rec[b.id].last || 0) - (state.rec[a.id].last || 0))
+      .map(q => q.id);
+  }
+  function favIds() {
+    return Object.keys(state.fav).filter(id => BY_ID[id])
+      .sort((a, b) => (state.fav[b] || 0) - (state.fav[a] || 0));
+  }
+  function touchDaily(correct) {
+    ensureDaily();
+    const today = dateKey();
+    if (state.stats.lastDay !== today) {
+      state.stats.streak = state.stats.lastDay === yesterdayKey() ? (state.stats.streak || 0) + 1 : 1;
+      state.stats.lastDay = today;
+    }
+    state.daily.count++;
+    if (correct) state.daily.correct++;
+  }
+  function markAnswer(q, selected, correct, countDaily = true) {
+    const r = state.rec[q.id] || { seen: 0, right: 0, wrong: false, wrongCount: 0, last: 0, lastChoice: null };
+    r.seen = (r.seen || 0) + 1;
+    if (correct) r.right = (r.right || 0) + 1;
+    r.last = Date.now();
+    r.lastChoice = selected;
+    if (correct) {
+      r.wrong = false;
+    } else {
+      r.wrong = true;
+      r.wrongCount = (r.wrongCount || 0) + 1;
+    }
+    state.rec[q.id] = r;
+    if (countDaily) touchDaily(correct);
+  }
+  function markSkipped(q) {
+    const r = state.rec[q.id] || { seen: 0, right: 0, wrong: false, wrongCount: 0, last: 0, lastChoice: null };
+    r.seen = (r.seen || 0) + 1;
+    r.last = Date.now();
+    r.lastChoice = null;
+    r.wrong = true;
+    r.wrongCount = (r.wrongCount || 0) + 1;
+    state.rec[q.id] = r;
+  }
+  function buzz(ms = 18) {
+    if (!state.settings.vibrate) return;
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  // ---------- icons / rendering helpers ----------
+  function toast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+  function ringHTML(pct, label = '完成') {
+    return `<div class="ring-inner"><b>${pct}%</b><span>${label}</span></div>`;
+  }
+  function emptyState(iconName, title, text, actionLabel, action) {
+    return `<div class="empty-state">
+      <div class="empty-orb">${icon(iconName)}</div>
+      <h3>${title}</h3>
+      <p>${text}</p>
+      ${actionLabel ? `<button class="btn btn-primary btn-small" data-action="${action}">${actionLabel}</button>` : ''}
+    </div>`;
+  }
+  function formatDuration(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return m ? `${m}分${s}秒` : `${s}秒`;
+  }
+  function formatClock(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  function formatDate(ts) {
+    const d = new Date(ts);
+    return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  function amountText(n) { return String(n); }
+
+  // ---------- Home ----------
+  function renderHome() {
+    ensureDaily();
+    const st = getStats();
+    const wrong = wrongIds();
+    const pct = Math.round(st.seen / TOTAL * 100);
+    const ring = $('#homeRing'); if (ring) ring.style.setProperty('--p', pct);
+    $('#homePercent').textContent = `${pct}%`;
+    $('#heroSub').textContent = `${st.seen} / ${TOTAL} 题已刷 · 正确率 ${st.accuracy}%`;
+    $('#statToday').textContent = st.seen ? state.daily.count : 0;
+    $('#statStreak').textContent = currentStreak();
+    $('#statAccuracy').textContent = `${st.accuracy}%`;
+
+    const goal = state.settings.goal || 30;
+    const todayCount = state.daily.count || 0;
+    const goalPct = Math.min(100, Math.round(todayCount / goal * 100));
+    $('#goalLabel').textContent = `今日目标 ${todayCount} / ${goal}`;
+    $('#goalPct').textContent = goalPct >= 100 ? '已达成' : `${goalPct}%`;
+    $('#goalBar').style.width = `${goalPct}%`;
+
+    const next = QUESTIONS.find(q => !state.rec[q.id] || !state.rec[q.id].seen);
+    const cta = $('#homeCta');
+    let action = 'start-all-seq';
+    let label = st.seen ? '继续刷题' : '开始刷题';
+    let sub = next ? (st.seen ? `下一题 · ${next.typeLabel} #${next.number}` : '从第一题开始') : '题库已刷完，随机巩固';
+    if (!next) {
+      if (wrong.length) { action = 'start-wrong'; label = '复习错题'; sub = `${wrong.length} 题待巩固`; }
+      else { action = 'start-random-all'; label = '随机巩固'; }
+    }
+    cta.dataset.action = action;
+    $('#homeCtaLabel').textContent = label;
+    $('#homeCtaSub').textContent = sub;
+
+    const activeExam = state.exam && state.exam.deadline > Date.now();
+    const leftMin = activeExam ? Math.max(1, Math.ceil((state.exam.deadline - Date.now()) / 60000)) : 0;
+    const quick = [
+      { action:'start-all-seq', icon:'play', tint:'blue', title:'顺序练习', sub:`${TOTAL} 题 · 从第一题开始` },
+      { action:'start-random-all', icon:'shuffle', tint:'teal', title:'随机练习', sub:'20 题一组 · 打乱抽题' },
+      { action:'open-exam', icon:'exam', tint:'amber', title:'模拟考试', sub:activeExam ? `进行中 · 剩余 ${leftMin} 分钟` : '30 / 50 / 100 题 · 限时' },
+      { action:'start-wrong', icon:'redo', tint:'coral', title:'错题重练', sub:wrong.length ? `${wrong.length} 题待巩固` : '暂无错题' }
+    ];
+    $('#quickGrid').innerHTML = quick.map(q => `
+      <button class="quick-card" data-action="${q.action}">
+        <span class="quick-icon tint-${q.tint}">${icon(q.icon)}</span>
+        <span><span class="quick-title">${q.title}</span><span class="quick-sub">${q.sub}</span></span>
+      </button>`).join('');
+
+    $('#homeSections').innerHTML = SECTIONS.map(sec => {
+      const list = QUESTIONS.filter(q => q.section === sec.key);
+      const p = progressFor(list);
+      return `<button class="type-card" data-action="start-section" data-section="${sec.key}">
+        <span class="type-icon tint-${sec.tint}">${icon(sec.icon)}</span>
+        <span class="type-info"><span class="type-title">${sec.label}</span><span class="type-count">${p.seen} / ${p.total} 已刷</span></span>
+        <span class="type-progress"><span class="progress-track"><i style="width:${p.pct}%"></i></span><span>${p.pct}%</span></span>
+      </button>`;
+    }).join('');
+  }
+
+  // ---------- Library ----------
+  function renderLibrary() {
+    const st = getStats();
+    const pct = Math.round(st.seen / TOTAL * 100);
+    $('#libraryHero').innerHTML = `
+      <div class="bank-hero">
+        <div>
+          <div class="eyebrow">380 QUESTIONS</div>
+          <h1>${TOTAL}</h1>
+          <p>已刷 ${st.seen} 题<br>正确率 ${st.accuracy}% · 错题 ${wrongIds().length} 题</p>
+        </div>
+        <div class="ring" style="--p:${pct}"><div class="ring-inner"><b>${pct}%</b><span>完成</span></div></div>
+      </div>`;
+    $('#librarySections').innerHTML = SECTIONS.map(sec => {
+      const list = QUESTIONS.filter(q => q.section === sec.key);
+      const p = progressFor(list);
+      return `<div class="section-row">
+        <button class="section-main" data-action="start-section" data-section="${sec.key}">
+          <span class="section-icon tint-${sec.tint}">${icon(sec.icon)}</span>
+          <span class="section-copy">
+            <span class="section-name">${sec.label}</span>
+            <span class="section-meta">${p.seen} / ${p.total} 已刷 · ${sec.desc}</span>
+            <span class="topic-progress"><span class="progress-track"><i style="width:${p.pct}%"></i></span><span>${p.pct}%</span></span>
+          </span>
+        </button>
+        <button class="mini-btn" data-action="start-section-random" data-section="${sec.key}">随机</button>
+      </div>`;
+    }).join('');
+    $('#libraryTopics').innerHTML = TOPIC_ORDER.map(key => {
+      const meta = TOPICS[key];
+      const list = QUESTIONS.filter(q => q.topic === key);
+      const p = progressFor(list);
+      return `<div class="topic-row">
+        <button class="topic-main" data-action="start-topic" data-topic="${key}">
+          <span class="topic-icon tint-${meta.tint}">${icon(meta.icon)}</span>
+          <span class="topic-copy">
+            <span class="topic-name">${meta.name}</span>
+            <span class="topic-meta">${p.total} 题 · 已刷 ${p.seen} 题</span>
+            <span class="topic-progress"><span class="progress-track"><i style="width:${p.pct}%"></i></span><span>${p.pct}%</span></span>
+          </span>
+        </button>
+        <button class="mini-btn" data-action="start-topic-random" data-topic="${key}">随机</button>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------- Wrong / Favorites ----------
+  function renderWrong() {
+    const ids = wrongIds();
+    $('#wrongPill').textContent = `${ids.length} 题`;
+    $('#wrongHero').innerHTML = `<div class="collection-hero">
+      <div class="collection-copy">
+        <div class="collection-count"><b>${ids.length}</b><span>道错题</span></div>
+        <p>${ids.length ? '答对后会自动移出；也可以逐题重做。' : '目前没有错题，保持这个节奏。'}</p>
+      </div>
+      <div class="collection-actions">
+        <button class="btn btn-primary btn-small" data-action="start-wrong" ${ids.length ? '' : 'disabled'}>全部重练</button>
+        <button class="btn btn-ghost btn-small" data-action="clear-wrong" ${ids.length ? '' : 'disabled'}>清空</button>
+      </div>
+    </div>`;
+    if (!ids.length) {
+      $('#wrongList').innerHTML = emptyState('check-square', '错题本是空的', '做错的题会自动收进来。答对一次，就会从这里毕业。', '去刷题', 'start-all-seq');
+      return;
+    }
+    $('#wrongList').innerHTML = ids.map(id => {
+      const q = BY_ID[id], r = state.rec[id] || {};
+      const selected = r.lastChoice;
+      return `<div class="review-card">
+        <button class="review-main" data-action="retry-wrong" data-id="${id}">
+          <div class="review-meta"><span>${q.typeLabel}</span><span class="dot"></span><span>#${q.number}</span><span class="dot"></span><span>答错 ${r.wrongCount || 1} 次</span></div>
+          <div class="review-q">${esc(q.question)}</div>
+          <div class="review-ans">
+            ${selected === null || selected === undefined ? '' : `<span>你的答案</span><span class="answer-chip bad">${'ABCD'[selected]}</span><span>·</span>`}
+            <span>正确答案</span><span class="answer-chip ok">${q.answer}</span><span>${esc(q.answerText)}</span>
+          </div>
+        </button>
+        <button class="remove-btn" data-action="remove-wrong" data-id="${id}" aria-label="移出错题本">${icon('trash')}<span>移出</span></button>
+      </div>`;
+    }).join('');
+  }
+  function renderFav() {
+    const ids = favIds();
+    $('#favPill').textContent = `${ids.length} 题`;
+    $('#favHero').innerHTML = `<div class="collection-hero">
+      <div class="collection-copy">
+        <div class="collection-count"><b>${ids.length}</b><span>道收藏</span></div>
+        <p>${ids.length ? '收藏的重点题，随时回来重做。' : '在答题时点右上角的星星，即可收藏。'}</p>
+      </div>
+      <div class="collection-actions">
+        <button class="btn btn-primary btn-small" data-action="start-fav" ${ids.length ? '' : 'disabled'}>全部重做</button>
+        <button class="btn btn-ghost btn-small" data-action="clear-fav" ${ids.length ? '' : 'disabled'}>清空</button>
+      </div>
+    </div>`;
+    if (!ids.length) {
+      $('#favList').innerHTML = emptyState('star', '还没有收藏', '遇到容易混淆、想反复看的题，点一下星星就能收藏。', '去刷题', 'start-all-seq');
+      return;
+    }
+    $('#favList').innerHTML = ids.map(id => {
+      const q = BY_ID[id];
+      return `<div class="review-card">
+        <button class="review-main" data-action="retry-fav" data-id="${id}">
+          <div class="review-meta"><span>${q.typeLabel}</span><span class="dot"></span><span>#${q.number}</span><span class="dot"></span><span>${TOPICS[q.topic].name}</span></div>
+          <div class="review-q">${esc(q.question)}</div>
+          <div class="review-ans"><span>正确答案</span><span class="answer-chip ok">${q.answer}</span><span>${esc(q.answerText)}</span></div>
+        </button>
+        <button class="remove-btn" data-action="remove-fav" data-id="${id}" aria-label="取消收藏">${icon('star', 'filled')}<span>移除</span></button>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------- Me ----------
+  function renderMe() {
+    ensureDaily();
+    const st = getStats();
+    const wrong = wrongIds().length;
+    const fav = favIds().length;
+    const seenPct = Math.round(st.seen / TOTAL * 100);
+    $('#meProfile').innerHTML = `<div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 7.5 28.6 19.4 40.5 24 28.6 28.6 24 40.5 19.4 28.6 7.5 24 19.4 19.4Z" fill="#F4B83E"/>
+            <circle cx="24" cy="24" r="2.6" fill="#fff"/>
+          </svg>
+        </div>
+        <div><div class="profile-name">航海学习者</div><div class="profile-desc">2026级 · 航海技术导论</div></div>
+      </div>
+      <div class="profile-mini"><span>已刷 <b>${st.seen}</b> / ${TOTAL}</span><span>正确率 <b>${st.accuracy}%</b></span>${state.stats.bestExam ? `<span>模考最佳 <b>${state.stats.bestExam}</b> 分</span>` : ''}</div>
+    </div>`;
+    $('#meStats').innerHTML = `
+      <div class="stat-card"><div class="stat-label">已刷题数</div><div class="stat-value">${st.seen}<small> / ${TOTAL}</small></div><div class="stat-extra">完成度 ${seenPct}%</div></div>
+      <div class="stat-card"><div class="stat-label">累计正确率</div><div class="stat-value">${st.accuracy}<small>%</small></div><div class="stat-extra">答题 ${st.attempts} 次</div></div>
+      <div class="stat-card"><div class="stat-label">错题待巩固</div><div class="stat-value">${wrong}<small> 题</small></div><div class="stat-extra">答对自动移出</div></div>
+      <div class="stat-card"><div class="stat-label">收藏重点</div><div class="stat-value">${fav}<small> 题</small></div><div class="stat-extra">随时回来重做</div></div>`;
+
+    const goal = state.settings.goal || 30;
+    const goalPct = Math.min(100, Math.round((state.daily.count || 0) / goal * 100));
+    $('#meGoal').innerHTML = `<div class="goal-top">
+        <div><b>今日已练 ${state.daily.count || 0} 题</b><span>每天 ${goal} 题，保持航速。</span></div>
+        <div class="goal-pills">${[20,30,50].map(n => `<button class="goal-pill ${goal === n ? 'active' : ''}" data-action="set-goal" data-goal="${n}">${n}题</button>`).join('')}</div>
+      </div>
+      <div class="goal-progress"><div class="progress-track"><i style="width:${goalPct}%"></i></div><span>${goalPct >= 100 ? '已完成' : `${goalPct}%`}</span></div>`;
+
+    $('#meSettings').innerHTML = `
+      <div class="setting-row">
+        <div class="setting-copy"><b>答对后自动下一题</b><span>适合快速刷题，答错时仍会停留</span></div>
+        <label class="switch"><input type="checkbox" data-setting="autoNext" ${state.settings.autoNext ? 'checked' : ''}><span class="switch-track"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><b>答错触感反馈</b><span>在支持的手机上轻微震动提示</span></div>
+        <label class="switch"><input type="checkbox" data-setting="vibrate" ${state.settings.vibrate ? 'checked' : ''}><span class="switch-track"></span></label>
+      </div>
+      ${state.exam ? `<div class="setting-row"><div class="setting-copy"><b>有一场模拟考试正在进行</b><span>剩余 ${Math.max(0, Math.ceil((state.exam.deadline - Date.now()) / 60000))} 分钟</span></div><button class="mini-btn" data-action="open-exam">继续考试</button></div>` : ''}`;
+
+    const history = state.history || [];
+    $('#historyCount').textContent = history.length ? `最近 ${Math.min(history.length, 8)} 条` : '';
+    $('#meHistory').innerHTML = history.length ? history.slice(0, 8).map(item => {
+      const isExam = item.kind === 'exam';
+      const score = item.score != null ? item.score : Math.round(item.correct / item.total * 100);
+      return `<div class="history-item">
+        <div class="history-icon tint-${isExam ? 'amber' : 'teal'}">${icon(isExam ? 'exam' : 'play')}</div>
+        <div class="history-copy"><b>${esc(item.title || (isExam ? '模拟考试' : '练习'))}</b><span>${formatDate(item.date)} · 答对 ${item.correct} / ${item.total}${item.duration ? ` · ${formatDuration(item.duration)}` : ''}</span></div>
+        <div class="history-score">${score}<small>${isExam ? '分' : '%'}</small></div>
+      </div>`;
+    }).join('') : `<div class="empty-state" style="padding:24px 18px"><p style="margin:0">完成一轮练习或模拟考试后，记录会出现在这里。</p></div>`;
+  }
+
+  function renderAll() {
+    renderHome();
+    renderLibrary();
+    renderWrong();
+    renderFav();
+    renderMe();
+  }
+  function showView(view) {
+    currentView = view;
+    $$('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
+    $$('.tab-btn').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function go(view) {
+    renderAll();
+    showView(view);
+  }
+
+  // ---------- Layers / locks ----------
+  function syncLock() {
+    const locked = !$('#quizLayer').hidden || !$('#resultLayer').hidden || !$('#sheetLayer').hidden || !$('#dialogLayer').hidden;
+    document.body.classList.toggle('locked', locked);
+  }
+  function closeSheet() { $('#sheetLayer').hidden = true; $('#sheetPanel').innerHTML = ''; syncLock(); }
+  function openSheet(html) { $('#sheetPanel').innerHTML = html; $('#sheetLayer').hidden = false; syncLock(); }
+  function closeDialog() { $('#dialogLayer').hidden = true; dialogCallback = null; syncLock(); }
+  function showDialog({ title, message, okText = '确定', cancelText = '取消', danger = false, onOk = null }) {
+    dialogCallback = onOk;
+    $('#dialogTitle').textContent = title;
+    $('#dialogMessage').innerHTML = message;
+    $('#dialogOk').textContent = okText;
+    $('#dialogCancel').textContent = cancelText;
+    const ok = $('#dialogOk'), ic = $('#dialogIcon');
+    ok.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
+    ic.className = `dialog-icon ${danger ? 'danger' : ''}`;
+    ic.innerHTML = icon(danger ? 'trash' : 'info');
+    $('#dialogLayer').hidden = false;
+    syncLock();
+  }
+
+  // ---------- Sessions ----------
+  function currentQuestion() {
+    if (!session) return null;
+    return BY_ID[session.ids[session.index]];
+  }
+  function startPractice(ids, opts = {}) {
+    const list = ids.filter(id => BY_ID[id]);
+    if (!list.length) { toast('没有可练习的题目'); return; }
+    clearTimeout(autoNextTimer);
+    closeSheet(); closeDialog();
+    result = null;
+    session = {
+      kind: 'practice',
+      mode: opts.mode || 'seq',
+      title: opts.title || '顺序练习',
+      ids: list,
+      index: Math.max(0, opts.startId ? list.indexOf(opts.startId) : 0),
+      answers: {},
+      submitted: {},
+      correct: 0,
+      answered: 0,
+      startedAt: Date.now()
+    };
+    openQuiz();
+  }
+  function startReview(ids, details, title = '错题回顾') {
+    const list = ids.filter(id => BY_ID[id]);
+    if (!list.length) { toast('没有需要回顾的题目'); return; }
+    const answers = {};
+    details.forEach(d => { answers[d.id] = d.selected ?? undefined; });
+    session = {
+      kind: 'review',
+      mode: 'review',
+      title,
+      ids: list,
+      index: 0,
+      answers,
+      submitted: Object.fromEntries(list.map(id => [id, true])),
+      correct: 0,
+      answered: list.length,
+      startedAt: Date.now()
+    };
+    openQuiz();
+  }
+  function openQuiz() {
+    clearTimeout(autoNextTimer);
+    closeSheet(); closeDialog();
+    $('#resultLayer').hidden = true;
+    result = null;
+    $('#quizLayer').hidden = false;
+    syncLock();
+    renderQuiz();
+    if (session && session.kind === 'exam') startExamTimer();
+    else stopExamTimer();
+  }
+  function closeQuizUI() {
+    clearTimeout(autoNextTimer);
+    stopExamTimer();
+    $('#quizLayer').hidden = true;
+    syncLock();
+  }
+  function quizAnswerState(q) {
+    const submitted = session.kind === 'review' || !!(session.submitted && session.submitted[q.id]);
+    const selected = session.answers[q.id];
+    if (submitted) {
+      return { submitted, selected, correct: selected !== undefined && selected === q.answerIndex };
+    }
+    return { submitted, selected, correct: null };
+  }
+  function renderQuiz(opts = {}) {
+    if (!session) return;
+    const q = currentQuestion();
+    if (!q) return;
+    const isExam = session.kind === 'exam';
+    const isReview = session.kind === 'review';
+    const stateAns = quizAnswerState(q);
+    const total = session.ids.length;
+    const label = session.kind === 'review' ? '错题回顾' : (isExam ? '模拟考试' : session.title);
+    $('#quizTitle').textContent = label;
+    $('#quizSub').textContent = isExam ? `限时 ${Math.round((session.duration || 3000) / 60)} 分钟` : `共 ${total} 题`;
+
+    if (isExam) {
+      $('#quizTopRight').innerHTML = `<button class="text-btn" data-action="open-answer-sheet">答题卡</button>`;
+      $('#examTimer').hidden = false;
+    } else {
+      const fav = !!state.fav[q.id];
+      $('#quizTopRight').innerHTML = `<button class="icon-btn ${fav ? 'fav-on' : ''}" data-action="toggle-fav" aria-label="收藏本题" style="${fav ? 'color:#C58A16;border-color:#F1D8A5;background:#FFF8EA' : ''}">${icon('star', fav ? 'filled' : '')}</button>`;
+      $('#examTimer').hidden = true;
+    }
+
+    $('#quizProgressText').textContent = `${session.index + 1} / ${total}`;
+    $('#quizBar').style.width = `${total ? ((session.index + 1) / total * 100) : 0}%`;
+
+    // options
+    const options = q.options.map((opt, i) => {
+      let cls = '';
+      if (stateAns.submitted) {
+        if (i === q.answerIndex) cls = 'correct';
+        else if (i === stateAns.selected) cls = 'wrong';
+        else cls = 'dim';
+      } else if (i === stateAns.selected) {
+        cls = 'selected';
+      }
+      const letter = 'ABCD'[i];
+      let mark = '';
+      if (stateAns.submitted) {
+        if (i === q.answerIndex) mark = `<span class="option-mark">${icon('check')}</span>`;
+        else if (i === stateAns.selected) mark = `<span class="option-mark" style="color:#D94A4A">${icon('x')}</span>`;
+      }
+      return `<button class="option ${cls}" data-action="pick-option" data-index="${i}" ${stateAns.submitted ? 'disabled' : ''} aria-pressed="${i === stateAns.selected}">
+        <span class="option-letter">${letter}</span>
+        <span class="option-text">${esc(opt)}</span>
+        ${mark}
+      </button>`;
+    }).join('');
+
+    let feedback = '';
+    if (stateAns.submitted) {
+      const ok = stateAns.correct;
+      const skipped = stateAns.selected === undefined;
+      let note = '';
+      if (!isReview) {
+        if (ok) note = `<span>${session.mode === 'wrong' ? '已从错题本移出' : '保持这个节奏'}</span>`;
+        else note = `<span>已收入错题本，稍后回来巩固</span>`;
+      } else {
+        note = '<span>对照答案，记住这个易错点</span>';
+      }
+      feedback = `<div class="feedback ${ok ? 'ok' : 'bad'}">
+        <div class="feedback-icon">${icon(ok ? 'check' : 'x')}</div>
+        <div class="feedback-copy">
+          <b>${skipped ? '本题未作答' : (ok ? '回答正确' : '回答错误')}</b>
+          <span>正确答案：<b>${q.answer} · ${esc(q.answerText)}</b></span>
+          ${note}
+        </div>
+      </div>`;
+    }
+
+    const topicName = TOPICS[q.topic] ? TOPICS[q.topic].name : '';
+    $('#quizBody').innerHTML = `<div class="question-card">
+      <div class="q-meta">
+        <span class="badge ${q.type === 'judge' ? 'judge' : ''}">${q.typeLabel}</span>
+        <span class="q-number">题库 #${q.number}</span>
+        <span class="q-topic">${isExam ? '模拟考试' : topicName}</span>
+      </div>
+      <h2 class="q-text">${esc(q.question)}</h2>
+      <div class="options">${options}</div>
+      ${feedback}
+    </div>`;
+
+    let left = `<button class="nav-btn" data-action="prev-question" ${session.index === 0 ? 'disabled' : ''}>${icon('arrow-left')}上一题</button>`;
+    let right = '';
+    if (session.kind === 'practice') {
+      if (stateAns.submitted) {
+        right = session.index === total - 1
+          ? `<button class="quiz-primary" data-action="quiz-next">查看本轮结果 ${icon('chevron')}</button>`
+          : `<button class="quiz-primary" data-action="quiz-next">下一题 ${icon('arrow-right')}</button>`;
+      } else {
+        right = `<button class="quiz-primary" data-action="submit-answer" ${stateAns.selected === undefined ? 'disabled' : ''}>提交答案 ${icon('chevron')}</button>`;
+      }
+    } else if (isExam) {
+      right = session.index === total - 1
+        ? `<button class="quiz-primary" data-action="submit-exam">交卷</button>`
+        : `<button class="quiz-primary" data-action="quiz-next">下一题 ${icon('arrow-right')}</button>`;
+    } else {
+      right = session.index === total - 1
+        ? `<button class="quiz-primary" data-action="quiz-next">完成回顾</button>`
+        : `<button class="quiz-primary" data-action="quiz-next">下一题 ${icon('arrow-right')}</button>`;
+    }
+    $('#quizFooter').innerHTML = left + right;
+    if (!opts.keepScroll) $('#quizScroll').scrollTop = 0;
+  }
+
+  function openAnswerSheet() {
+    if (!state.exam) return;
+    const ex = state.exam;
+    const answered = Object.keys(ex.answers).length;
+    const cells = ex.ids.map((id, i) => {
+      const cls = `${ex.answers[id] !== undefined ? 'answered' : ''} ${i === session.index ? 'current' : ''}`.trim();
+      return `<button class="answer-cell ${cls}" data-action="exam-jump" data-index="${i}">${i + 1}</button>`;
+    }).join('');
+    openSheet(`<div class="sheet-grip"></div>
+      <div class="sheet-head"><h2>答题卡</h2><button class="icon-btn" data-action="close-sheet" aria-label="关闭">${icon('x')}</button></div>
+      <p class="sheet-sub">已作答 ${answered} / ${ex.ids.length} 题 · 点击题号可跳转</p>
+      <div class="answer-grid">${cells}</div>
+      <div class="answer-legend"><span><i class="answered"></i>已答</span><span><i class="unanswered"></i>未答</span></div>
+      <div class="sheet-actions"><button class="btn btn-primary btn-block" data-action="submit-exam">交卷</button></div>`);
+  }
+
+  function renderExamConfig() {
+    const opts = [30, 50, 100];
+    openSheet(`<div class="sheet-grip"></div>
+      <div class="sheet-head"><h2>模拟考试</h2><button class="icon-btn" data-action="close-sheet" aria-label="关闭">${icon('x')}</button></div>
+      <p class="sheet-sub">从题库随机抽题，限时作答。交卷后公布成绩并生成错题记录。</p>
+      <div class="exam-choices">${opts.map(n => `<button class="exam-choice ${examCount === n ? 'active' : ''}" data-action="choose-exam-count" data-count="${n}"><b>${n}</b><span>${n} 题 · ${n === 100 ? 60 : n} 分钟</span></button>`).join('')}</div>
+      <div class="sheet-note">单选题按约 82% 比例抽取，判断题按约 18% 抽取；时间到会自动交卷。</div>
+      <div class="sheet-actions"><button class="btn btn-primary btn-block" data-action="start-exam">开始考试 ${icon('arrow-right')}</button></div>`);
+  }
+  function startExam() {
+    const n = examCount;
+    const singleCount = Math.round(n * 310 / 380);
+    const single = sample(QUESTIONS.filter(q => q.type === 'single'), singleCount);
+    const judge = sample(QUESTIONS.filter(q => q.type === 'judge'), n - singleCount);
+    const ids = shuffle([...single, ...judge].map(q => q.id));
+    if (ids.length !== n) { toast('题库数量不足'); return; }
+    const minutes = n === 100 ? 60 : n;
+    const now = Date.now();
+    state.exam = {
+      kind: 'exam',
+      ids,
+      answers: {},
+      index: 0,
+      startedAt: now,
+      deadline: now + minutes * 60000,
+      duration: minutes * 60,
+      total: n
+    };
+    session = state.exam;
+    save();
+    closeSheet();
+    openQuiz();
+    startExamTimer();
+    toast('考试开始，注意时间');
+  }
+  function resumeExam() {
+    if (!state.exam) return;
+    if (Date.now() >= state.exam.deadline) { finishExam(true); return; }
+    session = state.exam;
+    openQuiz();
+    toast('已恢复未完成的模拟考试');
+  }
+  function startExamTimer() {
+    stopExamTimer();
+    if (!session || session.kind !== 'exam') return;
+    updateExamTimer();
+    examTick = setInterval(updateExamTimer, 1000);
+  }
+  function stopExamTimer() {
+    if (examTick) { clearInterval(examTick); examTick = null; }
+  }
+  function updateExamTimer() {
+    if (!session || session.kind !== 'exam' || !state.exam) return;
+    const left = Math.max(0, Math.ceil((state.exam.deadline - Date.now()) / 1000));
+    const el = $('#examTimer');
+    if (el) {
+      el.textContent = `剩余 ${formatClock(left)}`;
+      el.classList.toggle('urgent', left <= 300);
+      el.hidden = false;
+    }
+    if (left <= 0 && !finishingExam) {
+      stopExamTimer();
+      finishExam(true);
+    }
+  }
+
+  function finishPractice() {
+    if (!session || session.kind !== 'practice') return;
+    const s = session;
+    const details = [];
+    const wrong = [];
+    s.ids.forEach(id => {
+      if (!s.submitted[id]) return;
+      const q = BY_ID[id], selected = s.answers[id];
+      const correct = selected === q.answerIndex;
+      details.push({ id, selected });
+      if (!correct) wrong.push(id);
+    });
+    if (!details.length) { session = null; closeQuizUI(); go(currentView); return; }
+    const total = details.length;
+    const correct = s.correct;
+    const score = Math.round(correct / total * 100);
+    const duration = Math.round((Date.now() - s.startedAt) / 1000);
+    if (total >= 3) {
+      state.history.unshift({ kind: 'practice', title: s.title, total, correct, score, date: Date.now(), duration });
+      state.history = state.history.slice(0, 30);
+    }
+    save();
+    result = {
+      kind: 'practice',
+      title: s.title,
+      total,
+      correct,
+      score,
+      duration,
+      wrongIds: wrong,
+      details,
+      auto: false
+    };
+    session = null;
+    closeQuizUI();
+    showResult();
+  }
+  function finishReview() {
+    session = null;
+    closeQuizUI();
+    go('home');
+    toast('错题回顾完成');
+  }
+  function finishExam(auto = false) {
+    if (!state.exam || finishingExam) return;
+    finishingExam = true;
+    closeSheet(); closeDialog();
+    const ex = state.exam;
+    const details = [];
+    let correct = 0, answered = 0;
+    ex.ids.forEach(id => {
+      const q = BY_ID[id];
+      const selected = ex.answers[id];
+      const isCorrect = selected !== undefined && selected === q.answerIndex;
+      if (selected !== undefined) {
+        markAnswer(q, selected, isCorrect, true);
+        answered++;
+      } else {
+        markSkipped(q);
+      }
+      details.push({ id, selected: selected === undefined ? null : selected, correct: isCorrect });
+      if (isCorrect) correct++;
+    });
+    const total = ex.ids.length;
+    const score = Math.round(correct / total * 100);
+    const elapsed = Math.min(ex.duration || total * 60, Math.round((Date.now() - ex.startedAt) / 1000));
+    state.stats.bestExam = Math.max(state.stats.bestExam || 0, score);
+    state.history.unshift({ kind: 'exam', title: '模拟考试', total, correct, score, date: Date.now(), duration: elapsed });
+    state.history = state.history.slice(0, 30);
+    state.exam = null;
+    session = null;
+    save();
+    finishingExam = false;
+    closeQuizUI();
+    result = {
+      kind: 'exam',
+      title: '模拟考试',
+      total,
+      correct,
+      score,
+      duration: elapsed,
+      answered,
+      wrongIds: details.filter(d => !d.correct).map(d => d.id),
+      details,
+      auto: !!auto
+    };
+    showResult();
+    if (auto) toast('时间到，已自动交卷');
+  }
+
+  function showResult() {
+    if (!result) return;
+    renderResult();
+    $('#resultLayer').hidden = false;
+    syncLock();
+  }
+  function renderResult() {
+    if (!result) return;
+    const r = result;
+    const isExam = r.kind === 'exam';
+    const pct = r.score != null ? r.score : Math.round(r.correct / r.total * 100);
+    const pass = pct >= 60;
+    const wrong = r.wrongIds.length;
+    const title = isExam ? (pass ? '考试达标' : '继续加油') : (pct >= 90 ? '太稳了，继续保持' : pct >= 70 ? '表现不错，再进一步' : '把错题吃透');
+    const eyebrow = isExam ? 'MOCK EXAM' : 'PRACTICE COMPLETE';
+    const subtitle = isExam ? `答对 ${r.correct} / ${r.total} 题${r.answered != null ? ` · 已答 ${r.answered} 题` : ''}` : `答对 ${r.correct} / ${r.total} 题`;
+    const note = isExam
+      ? (r.auto ? '时间到，系统已自动交卷。错题已经收入错题本。' : (wrong ? '错题已经收入错题本，趁热回顾一遍。' : '所有题目都答对了，状态不错。'))
+      : (wrong ? '错题已经自动收入错题本。' : '本轮没有错题，保持这个节奏。');
+    let actions = '';
+    if (wrong) {
+      actions += `<button class="btn btn-primary btn-block" data-action="result-review">${isExam ? '查看错题' : '重做错题'} ${icon('arrow-right')}</button>`;
+    }
+    actions += `<button class="btn ${wrong ? 'btn-secondary' : 'btn-primary'} btn-block" data-action="result-again">${isExam ? '再考一次' : '再练一组'}</button>`;
+    actions += `<button class="btn btn-ghost btn-block" data-action="result-home">返回首页</button>`;
+    $('#resultShell').innerHTML = `
+      <div class="result-top">
+        <div class="eyebrow">${eyebrow}</div>
+        <h1>${title}</h1>
+        <p>${subtitle}</p>
+      </div>
+      <div class="result-ring" style="--p:${pct}"><div class="result-ring-inner"><b>${pct}</b><span>${isExam ? '分' : '%'}</span></div></div>
+      <div class="result-status ${pass ? '' : 'fail'}">${isExam ? (pass ? '达到 60 分及格线' : '未达到 60 分及格线') : (wrong ? `${wrong} 道错题待巩固` : '全部答对')}</div>
+      <div class="result-body">
+        <div class="result-stats">
+          <div class="result-stat"><b>${r.correct}</b><span>答对</span></div>
+          <div class="result-stat"><b>${r.total - r.correct}</b><span>答错</span></div>
+          <div class="result-stat"><b>${formatDuration(r.duration)}</b><span>用时</span></div>
+        </div>
+        <div class="result-note ${r.auto ? 'auto' : ''}">${note}</div>
+        <div class="result-actions">${actions}</div>
+        <div class="result-foot">${isExam ? '成绩仅供练习参考，不代表正式考试结果。' : '每一道错题，都是下一次答对的伏笔。'}</div>
+      </div>`;
+  }
+
+  // ---------- Actions ----------
+  const actions = {
+    nav(el) {
+      go(el.dataset.view);
+    },
+    'go-me'() { go('me'); },
+    'open-settings'() { go('me'); },
+    continue() {
+      const next = QUESTIONS.find(q => !state.rec[q.id] || !state.rec[q.id].seen);
+      if (next) startPractice(QUESTIONS.map(q => q.id), { title: '继续练习', startId: next.id });
+      else if (wrongIds().length) actions['start-wrong']();
+      else actions['start-random-all']();
+    },
+    'start-all-seq'() {
+      startPractice(QUESTIONS.map(q => q.id), { title: '顺序练习' });
+    },
+    'start-random-all'() {
+      startPractice(sample(QUESTIONS.map(q => q.id), 20), { title: '随机练习', mode: 'random' });
+    },
+    'start-section'(el) {
+      const sec = SECTIONS.find(s => s.key === el.dataset.section);
+      const list = QUESTIONS.filter(q => q.section === el.dataset.section);
+      if (!sec || !list.length) return;
+      startPractice(list.map(q => q.id), { title: `${sec.label} · 顺序` });
+    },
+    'start-section-random'(el) {
+      const sec = SECTIONS.find(s => s.key === el.dataset.section);
+      const list = QUESTIONS.filter(q => q.section === el.dataset.section);
+      if (!sec || !list.length) return;
+      startPractice(sample(list.map(q => q.id), 20), { title: `${sec.label} · 随机`, mode: 'random' });
+    },
+    'start-topic'(el) {
+      const meta = TOPICS[el.dataset.topic];
+      const list = QUESTIONS.filter(q => q.topic === el.dataset.topic);
+      if (!meta || !list.length) return;
+      startPractice(list.map(q => q.id), { title: meta.name });
+    },
+    'start-topic-random'(el) {
+      const meta = TOPICS[el.dataset.topic];
+      const list = QUESTIONS.filter(q => q.topic === el.dataset.topic);
+      if (!meta || !list.length) return;
+      startPractice(sample(list.map(q => q.id), 20), { title: `${meta.name} · 随机`, mode: 'random' });
+    },
+    'start-wrong'() {
+      const ids = wrongIds();
+      if (!ids.length) { toast('当前没有错题'); return; }
+      startPractice(ids, { title: '错题重练', mode: 'wrong' });
+    },
+    'start-fav'() {
+      const ids = favIds();
+      if (!ids.length) { toast('还没有收藏题目'); return; }
+      startPractice(ids, { title: '收藏重做', mode: 'fav' });
+    },
+    'retry-wrong'(el) {
+      const id = el.dataset.id;
+      if (!BY_ID[id]) return;
+      startPractice([id], { title: '错题重做', mode: 'wrong' });
+    },
+    'retry-fav'(el) {
+      const id = el.dataset.id;
+      if (!BY_ID[id]) return;
+      startPractice([id], { title: '收藏重做', mode: 'fav' });
+    },
+    'remove-wrong'(el) {
+      const id = el.dataset.id;
+      if (!state.rec[id]) return;
+      state.rec[id].wrong = false;
+      save();
+      renderAll();
+      toast('已移出错题本');
+    },
+    'clear-wrong'() {
+      if (!wrongIds().length) return;
+      showDialog({
+        title: '清空错题本？',
+        message: `将把 ${wrongIds().length} 道错题从待巩固列表中移除，答题记录仍会保留。`,
+        okText: '清空',
+        danger: true,
+        onOk: () => {
+          Object.values(state.rec).forEach(r => { if (r) r.wrong = false; });
+          save(); renderAll(); toast('错题本已清空');
+        }
+      });
+    },
+    'remove-fav'(el) {
+      const id = el.dataset.id;
+      delete state.fav[id];
+      save(); renderAll(); toast('已取消收藏');
+    },
+    'clear-fav'() {
+      if (!favIds().length) return;
+      showDialog({
+        title: '清空收藏夹？',
+        message: `将移除 ${favIds().length} 道收藏题目。`,
+        okText: '清空',
+        danger: true,
+        onOk: () => { state.fav = {}; save(); renderAll(); toast('收藏夹已清空'); }
+      });
+    },
+    'set-goal'(el) {
+      const n = Number(el.dataset.goal) || 30;
+      state.settings.goal = n;
+      save(); renderHome(); renderMe();
+      toast(`每日目标已设为 ${n} 题`);
+    },
+    'reset-data'() {
+      showDialog({
+        title: '重置全部学习数据？',
+        message: '答题记录、错题本、收藏、历史记录和模拟考试进度都会被清除，且无法恢复。',
+        okText: '重置',
+        danger: true,
+        onOk: () => {
+          stopExamTimer();
+          state = freshState();
+          session = null; result = null;
+          save();
+          closeQuizUI(); closeSheet(); closeDialog();
+          $('#resultLayer').hidden = true;
+          renderAll(); showView('home');
+          toast('学习数据已重置');
+        }
+      });
+    },
+    'open-exam'() {
+      if (state.exam) {
+        if (Date.now() >= state.exam.deadline) finishExam(true);
+        else resumeExam();
+        return;
+      }
+      examCount = 50;
+      renderExamConfig();
+    },
+    'choose-exam-count'(el) {
+      examCount = Number(el.dataset.count) || 50;
+      renderExamConfig();
+    },
+    'start-exam'() { startExam(); },
+    'close-sheet'() { closeSheet(); },
+    'dialog-cancel'() { closeDialog(); },
+    'dialog-ok'() {
+      const cb = dialogCallback;
+      dialogCallback = null;
+      $('#dialogLayer').hidden = true;
+      syncLock();
+      if (cb) cb();
+    },
+    'quit-quiz'() {
+      if (!session) { closeQuizUI(); return; }
+      if (session.kind === 'exam') {
+        showDialog({
+          title: '暂时退出考试？',
+          message: '已选答案和剩余时间会保存，返回首页后可以继续考试。',
+          okText: '退出',
+          cancelText: '继续答题',
+          onOk: () => {
+            session = null;
+            closeQuizUI();
+            renderAll();
+            showView(currentView === 'quiz' ? 'home' : currentView);
+          }
+        });
+      } else if (session.kind === 'practice' && session.answered > 0) {
+        showDialog({
+          title: '退出本轮练习？',
+          message: '已作答的题目会保留在答题记录中，但本轮不会生成结果卡片。',
+          okText: '退出',
+          cancelText: '继续练习',
+          onOk: () => {
+            session = null;
+            closeQuizUI();
+            renderAll();
+          }
+        });
+      } else {
+        session = null;
+        closeQuizUI();
+        renderAll();
+      }
+    },
+    'toggle-fav'() {
+      const q = currentQuestion();
+      if (!q || session.kind === 'exam') return;
+      if (state.fav[q.id]) delete state.fav[q.id]; else state.fav[q.id] = Date.now();
+      save();
+      renderQuiz({ keepScroll: true });
+      toast(state.fav[q.id] ? '已加入收藏' : '已取消收藏');
+    },
+    'pick-option'(el) {
+      if (!session || session.kind === 'review') return;
+      const q = currentQuestion();
+      if (!q) return;
+      if (session.kind === 'practice' && session.submitted[q.id]) return;
+      const i = Number(el.dataset.index);
+      if (Number.isNaN(i)) return;
+      session.answers[q.id] = i;
+      if (session.kind === 'exam' && state.exam) {
+        state.exam.answers[q.id] = i;
+        save();
+      }
+      renderQuiz({ keepScroll: true });
+    },
+    'submit-answer'() {
+      if (!session || session.kind !== 'practice') return;
+      const q = currentQuestion();
+      if (!q) return;
+      const selected = session.answers[q.id];
+      if (selected === undefined) { toast('请先选择一个答案'); return; }
+      if (session.submitted[q.id]) return;
+      const correct = selected === q.answerIndex;
+      session.submitted[q.id] = true;
+      session.answered++;
+      if (correct) session.correct++;
+      markAnswer(q, selected, correct, true);
+      save();
+      if (!correct) buzz(30);
+      renderQuiz({ keepScroll: true });
+      clearTimeout(autoNextTimer);
+      if (correct && state.settings.autoNext) {
+        const indexAt = session.index;
+        autoNextTimer = setTimeout(() => {
+          if (session && session.kind === 'practice' && session.index === indexAt) {
+            actions['quiz-next']();
+          }
+        }, 700);
+      }
+    },
+    'quiz-next'() {
+      if (!session) return;
+      clearTimeout(autoNextTimer);
+      const q = currentQuestion();
+      const isLast = session.index >= session.ids.length - 1;
+      if (session.kind === 'practice') {
+        if (!q || !session.submitted[q.id]) return;
+        if (isLast) finishPractice();
+        else { session.index++; renderQuiz(); }
+      } else if (session.kind === 'exam') {
+        if (isLast) actions['submit-exam']();
+        else {
+          session.index++;
+          if (state.exam) state.exam.index = session.index;
+          save();
+          renderQuiz();
+        }
+      } else {
+        if (isLast) finishReview();
+        else { session.index++; renderQuiz(); }
+      }
+    },
+    'prev-question'() {
+      if (!session || session.index <= 0) return;
+      clearTimeout(autoNextTimer);
+      session.index--;
+      if (session.kind === 'exam' && state.exam) {
+        state.exam.index = session.index;
+        save();
+      }
+      renderQuiz();
+    },
+    'open-answer-sheet'() { openAnswerSheet(); },
+    'exam-jump'(el) {
+      if (!session || session.kind !== 'exam') return;
+      const i = Number(el.dataset.index);
+      if (Number.isNaN(i) || i < 0 || i >= session.ids.length) return;
+      session.index = i;
+      if (state.exam) state.exam.index = i;
+      save();
+      closeSheet();
+      renderQuiz();
+    },
+    'submit-exam'() {
+      if (!state.exam) return;
+      const ex = state.exam;
+      const unanswered = ex.ids.length - Object.keys(ex.answers).length;
+      closeSheet();
+      showDialog({
+        title: '确认交卷？',
+        message: unanswered > 0
+          ? `还有 <b>${unanswered}</b> 题未作答，未答题将按错误计入成绩。`
+          : '所有题目都已作答，确认交卷吗？',
+        okText: '交卷',
+        onOk: () => finishExam(false)
+      });
+    },
+    'result-review'() {
+      if (!result) return;
+      const r = result;
+      if (r.kind === 'exam') {
+        if (!r.wrongIds.length) return;
+        const ids = r.wrongIds;
+        const details = r.details;
+        $('#resultLayer').hidden = true;
+        syncLock();
+        startReview(ids, details, '错题回顾');
+      } else {
+        if (!r.wrongIds.length) return;
+        const ids = r.wrongIds.slice();
+        $('#resultLayer').hidden = true;
+        syncLock();
+        startPractice(ids, { title: '错题重做', mode: 'wrong' });
+      }
+    },
+    'result-again'() {
+      if (!result) return;
+      const kind = result.kind;
+      $('#resultLayer').hidden = true;
+      result = null;
+      syncLock();
+      if (kind === 'exam') {
+        examCount = 50;
+        renderExamConfig();
+      } else {
+        actions['start-random-all']();
+      }
+    },
+    'result-home'() {
+      $('#resultLayer').hidden = true;
+      result = null;
+      syncLock();
+      renderAll();
+      showView('home');
+    }
+  };
+
+  // Global event delegation
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if (!el || !actions[el.dataset.action]) return;
+    e.preventDefault();
+    actions[el.dataset.action](el);
+  });
+  document.addEventListener('change', e => {
+    const input = e.target.closest('[data-setting]');
+    if (!input) return;
+    const key = input.dataset.setting;
+    state.settings[key] = input.checked;
+    save();
+    toast(input.checked ? '已开启' : '已关闭');
+  });
+  $('#sheetLayer').addEventListener('click', e => { if (e.target === e.currentTarget) closeSheet(); });
+  $('#dialogLayer').addEventListener('click', e => { if (e.target === e.currentTarget) closeDialog(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('#dialogLayer').hidden) closeDialog();
+      else if (!$('#sheetLayer').hidden) closeSheet();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && session && session.kind === 'exam') updateExamTimer();
+  });
+  window.addEventListener('beforeunload', e => {
+    if (state.exam) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  // init
+  ensureDaily();
+  renderAll();
+  showView('home');
+  if (state.exam) {
+    setTimeout(() => {
+      if (!state.exam) return;
+      if (Date.now() >= state.exam.deadline) finishExam(true);
+      else resumeExam();
+    }, 350);
+  }
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
